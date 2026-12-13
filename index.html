@@ -143,10 +143,6 @@ h2 .count { margin-left: 6px; font-size: 14px; font-weight: 400; color: var(--mu
 .text-link { position: relative; z-index: 1; color: var(--primary); font-size: 14px; line-height: 1.5; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; white-space: nowrap; }
 .text-link:hover { text-decoration-thickness: 2px; }
 .card.repo, .card.featured { grid-template-columns: 1fr; }
-.card.repo { row-gap: 0; }
-.repo-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 12px; margin-top: 4px; font-size: 13px; line-height: 1.5; color: var(--muted); }
-.card.repo .actions { top: 10px; right: 14px; align-items: center; min-height: 22px; }
-.card.repo.has-pages { --act-w: 80px; }
 .meta { font-variant-numeric: tabular-nums; }
 .feat-grid { grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); }
 .repo-grid { grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); }
@@ -194,12 +190,10 @@ footer kbd { font: 12px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace
 @media (pointer: coarse) {
   .act { width: 40px; height: 40px; }
   .actions { top: 4px; right: 4px; }
-  .card.repo .actions { top: 4px; right: 12px; }
   .card:not(.has-repo) { --act-w: 48px; }
   .card.has-repo { --act-w: 92px; }
   .chip { height: 40px; }
   .theme button { height: 40px; }
-  .card.repo.has-pages { --act-w: 88px; }
   .text-link, .card-foot .card-link { padding-block: 8px; }
 }
 /* 花垣（Webサイトタブ）: 用件のまとまりで探す。
@@ -259,6 +253,131 @@ footer kbd { font: 12px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace
 }
 @media (pointer: coarse) {
   #panel-sites .act { height: 44px; }
+}
+
+/* 西崎の結晶（リポジトリタブの「全リポジトリ」）: 同じ一覧を、粒の大きさで読み替える。
+   大粒=説明付きカード／中粒=列をそろえた表／小粒=名前と状態の格子。#repo-section に限定し、代表作品・Webサイトタブには触れない。
+   基準色（主色 #3b4890／本文 #20253a／地色 #eceef8／補助色 #a9b7dc）はライトの値。ダークは同じ役割で明度を反転した派生値。
+   余白の基準は 大24px（面・大粒）／中16px（表のセル・カード間）／小12px（小粒・操作まわり）。 */
+#repo-section {
+  --nz-main: light-dark(#3b4890, #a9b7dc);
+  --nz-on-main: light-dark(#ffffff, #151a30);
+  --nz-text: light-dark(#20253a, #e7eaf6);
+  --nz-muted: light-dark(#474f76, #b4bddc);
+  --nz-ground: light-dark(#eceef8, #1a1f36);
+  --nz-card: light-dark(#ffffff, #232a47);
+  --nz-hover: light-dark(#f5f6fc, #2a3257);
+  --nz-tint: light-dark(#dfe4f5, #2f3860);   /* 補足・選択の淡い藍 */
+  --nz-aux: light-dark(#a9b7dc, #4b568a);    /* 格子の細線 */
+  --bg: var(--nz-card); --hover: var(--nz-hover); --text: var(--nz-text); --muted: var(--nz-muted);
+  --line: var(--nz-aux); --line-strong: var(--nz-main); --primary: var(--nz-main); --primary-tint: var(--nz-tint);
+  padding: 24px; background: var(--nz-ground); border-radius: 8px; color: var(--nz-text);
+  font-variant-numeric: tabular-nums;
+}
+#repo-section .section-head { border-bottom: 2px solid var(--nz-main); margin-bottom: 16px; }
+#repo-section h2 { color: var(--nz-main); font-size: 20px; }
+
+/* 粒度の切替・選択の表示 */
+.repo-tools { display: flex; flex-wrap: wrap; align-items: stretch; gap: 12px 16px; margin-bottom: 16px; }
+.density { flex: 0 1 600px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border: 1px solid var(--nz-main); border-radius: var(--r-s); overflow: hidden; background: var(--nz-card); }
+.dens { position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: 0; padding: 8px 12px; min-height: 56px; border: 0; background: transparent; color: var(--nz-text); text-align: left; line-height: 1.4; }
+.dens + .dens { border-left: 1px solid var(--nz-main); }
+.dens:hover { background: var(--nz-tint); }
+.dens:focus-visible { outline-offset: -4px; }
+.d-name { font-size: 15px; font-weight: 700; }
+.d-read { font-size: 12px; color: var(--nz-muted); }
+.dens[aria-pressed="true"] { background: var(--nz-main); color: var(--nz-on-main); }
+.dens[aria-pressed="true"] .d-read { color: inherit; }
+.dens[aria-pressed="true"]::after { content: "●"; position: absolute; top: 6px; right: 8px; font-size: 10px; line-height: 1; }   /* 現在の粒度を色だけに頼らず印でも示す */
+.repo-select { flex: 1 1 280px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; min-height: 56px; padding: 8px 12px; border: 1px solid var(--nz-aux); border-radius: var(--r-s); background: var(--nz-tint); font-size: 14px; line-height: 1.5; }
+.sel-none { color: var(--nz-muted); font-size: 13px; }
+.sel-now { margin-right: auto; font-weight: 700; color: var(--nz-main); overflow-wrap: anywhere; }
+.sel-now .mark { margin-right: 6px; }
+.btn.sm { height: 32px; padding: 0 12px; border-color: var(--nz-main); color: var(--nz-main); }
+.density-note { order: 3; flex-basis: 100%; margin: 0; font-size: 13px; line-height: 1.6; color: var(--nz-muted); }
+
+/* 選択の印: 番号のボタン。選択中は藍の面 + ✓ + 外枠 + 淡い藍の背景（どの粒度でも同じ） */
+.sel { position: relative; z-index: 1; flex: none; display: inline-flex; align-items: center; justify-content: center; gap: 3px; min-width: 40px; height: 28px; padding: 0 6px;
+  border: 1px solid var(--nz-main); border-radius: var(--r-s); background: var(--nz-card); color: var(--nz-main); font-size: 13px; font-weight: 700; line-height: 1; }
+.sel:hover { background: var(--nz-tint); }
+.sel .mark { display: none; }
+.sel[aria-pressed="true"] { background: var(--nz-main); color: var(--nz-on-main); }
+.sel[aria-pressed="true"] .mark, .sel-now .mark { display: inline; }
+.repo-item.is-selected { background: var(--nz-tint); }
+.card.repo.is-selected, .rcell.is-selected { outline: 2px solid var(--nz-main); outline-offset: -2px; }
+.r-head { display: flex; align-items: center; gap: 12px; min-width: 0; }
+
+/* 大粒: 説明付きカード（説明は省略せず全文） */
+#repo-section .repo-grid { gap: 16px; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); }
+#repo-section .card.repo { display: flex; flex-direction: column; align-items: stretch; gap: 12px; padding: 24px; background: var(--nz-card); border-color: var(--nz-aux); }
+#repo-section .card.repo:hover { background: var(--nz-hover); border-color: var(--nz-main); }
+#repo-section .card.repo.is-selected:hover { background: var(--nz-tint); }
+#repo-section .card.repo .card-link { flex: 1; min-width: 0; padding: 0; overflow: visible; text-overflow: clip; white-space: normal; overflow-wrap: anywhere; font-size: 18px; line-height: 1.4; }
+#repo-section .card.repo .card-desc { display: block; overflow: visible; -webkit-line-clamp: unset; line-clamp: unset; }
+#repo-section .card.repo .card-foot { margin-top: auto; padding-top: 12px; border-top: 1px dashed var(--nz-aux); }
+
+/* 中粒: 列をそろえた表 */
+.repo-table { width: 100%; table-layout: fixed; border-collapse: collapse; border: 1px solid var(--nz-aux); background: var(--nz-card); font-size: 14px; line-height: 1.5; }
+.repo-table th, .repo-table td { padding: 8px 16px; text-align: left; vertical-align: middle; border-bottom: 1px solid var(--nz-aux); }
+.repo-table thead th { position: sticky; top: var(--header-h); z-index: 2; background: var(--nz-tint); color: var(--nz-main); font-size: 13px; font-weight: 700; white-space: nowrap; border-bottom: 1px solid var(--nz-main); }
+.repo-table tbody th { font-weight: 400; }
+.repo-table tbody tr:hover { background: var(--nz-hover); }
+.repo-table .c-no { width: 88px; }
+.repo-table .c-name { width: 30%; overflow-wrap: anywhere; }
+.repo-table .c-lang { width: 120px; }
+.repo-table .c-push { width: 112px; }
+.repo-table .c-pages { width: 104px; }
+.repo-table .card-link { display: inline; padding: 0; overflow: visible; text-overflow: clip; white-space: normal; font-size: 15px; line-height: 1.5; }
+.repo-table .card-link::after { content: none; }
+.repo-table .badge { margin-left: 8px; vertical-align: 1px; }
+.repo-table .r-desc { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--nz-muted); }
+.repo-table .n-sub { display: none; }
+.repo-table tr.is-selected > * { background: var(--nz-tint); box-shadow: inset 0 2px 0 var(--nz-main), inset 0 -2px 0 var(--nz-main); }
+.repo-table tr.is-selected > :first-child { box-shadow: inset 0 2px 0 var(--nz-main), inset 0 -2px 0 var(--nz-main), inset 2px 0 0 var(--nz-main); }
+.repo-table tr.is-selected > :last-child { box-shadow: inset 0 2px 0 var(--nz-main), inset 0 -2px 0 var(--nz-main), inset -2px 0 0 var(--nz-main); }
+.repo-table .text-link, .rcell .text-link { padding-block: 0; }
+
+/* 小粒: 識別子（番号・名前）と状態（Fork・Archived・公開サイト）だけの格子 */
+.repo-lattice { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); border-top: 1px solid var(--nz-aux); border-left: 1px solid var(--nz-aux); }
+.rcell { display: flex; flex-direction: column; justify-content: space-between; gap: 8px; min-width: 0; min-height: 76px; padding: 12px; background: var(--nz-card); border-right: 1px solid var(--nz-aux); border-bottom: 1px solid var(--nz-aux); }
+.rcell:hover { background: var(--nz-hover); }
+.rcell.is-selected:hover { background: var(--nz-tint); }
+.rcell .r-head { gap: 8px; align-items: center; flex-wrap: wrap; }
+.rcell .card-link { display: block; flex: 1 1 90px; min-width: 0; padding: 0; overflow: visible; text-overflow: clip; white-space: normal; overflow-wrap: anywhere; font-size: 14px; line-height: 1.4; }
+.rcell .card-link::after { content: none; }
+.r-state { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; min-height: 22px; font-size: 13px; }
+
+/* 表・格子では題名全体を覆うリンク領域を使わない（余白のクリックは選択に使う）ため、フォーカスはリンクそのものに出す */
+.repo-table .card-link:focus-visible, .rcell .card-link:focus-visible { outline: 2px solid var(--focus-ink); outline-offset: 2px; box-shadow: 0 0 0 2px var(--focus-yellow); }
+
+@media (max-width: 1024px) {
+  .repo-table .c-desc { display: none; }
+  .repo-table .c-name { width: auto; }
+}
+@media (max-width: 640px) {
+  #repo-section { padding: 16px 12px; border-radius: 6px; }
+  #repo-section .repo-grid { grid-template-columns: 1fr; }
+  #repo-section .card.repo { padding: 16px; }
+  .d-name { font-size: 13px; }
+  .dens { padding: 8px; }
+  .dens[aria-pressed="true"]::after { top: 4px; right: 4px; font-size: 8px; }
+  .repo-table th, .repo-table td { padding: 8px 12px; }
+  .repo-table .c-no { width: 76px; }
+  .repo-table .c-pages { width: 88px; }
+  .repo-table .c-lang, .repo-table .c-push { display: none; }
+  .repo-table .n-sub { display: flex; flex-wrap: wrap; gap: 0 12px; font-size: 13px; color: var(--nz-muted); }
+  .repo-lattice { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 340px) {
+  .repo-lattice { grid-template-columns: 1fr; }
+}
+@media (max-width: 860px) {
+  .repo-table thead th { top: 0; }   /* この幅ではヘッダーが固定されない */
+}
+@media (pointer: coarse) {
+  .sel { min-width: 44px; height: 44px; }
+  .btn.sm { height: 44px; }
+  .repo-table .text-link, .rcell .text-link { padding-block: 10px; }
 }
 </style>
 </head>
@@ -327,6 +446,15 @@ footer kbd { font: 12px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace
         <button type="button" class="chip" data-sort="name" aria-pressed="false">名前順</button>
       </div>
     </div>
+    <div class="repo-tools">
+      <div class="density" id="density" role="group" aria-label="表示の粒度">
+        <button type="button" class="dens" data-density="card" aria-pressed="true"><span class="d-name">大粒・カード</span><span class="d-read">説明まで読む</span></button>
+        <button type="button" class="dens" data-density="table" aria-pressed="false"><span class="d-name">中粒・表</span><span class="d-read">列をそろえて比べる</span></button>
+        <button type="button" class="dens" data-density="grid" aria-pressed="false"><span class="d-name">小粒・格子</span><span class="d-read">名前と状態を見渡す</span></button>
+      </div>
+      <p class="density-note" id="density-note" aria-live="polite"></p>
+      <div class="repo-select" id="repo-select"></div>
+    </div>
     <div class="grid repo-grid" id="repo-grid"></div>
     <div id="repo-empty"></div>
   </section>
@@ -378,11 +506,14 @@ const els = {
   rq: $('rq'), repoNotices: $('repo-notices'), repoLoading: $('repo-loading'),
   featSection: $('feat-section'), featGrid: $('feat-grid'), featCount: $('feat-count'),
   repoSection: $('repo-section'), repoGrid: $('repo-grid'), repoEmpty: $('repo-empty'),
-  repoCount: $('repo-count'), repoStamp: $('repo-stamp'), sortChips: $('sort-chips')
+  repoCount: $('repo-count'), repoStamp: $('repo-stamp'), sortChips: $('sort-chips'),
+  density: $('density'), densityNote: $('density-note'), repoSelect: $('repo-select')
 };
 
 const state = { sites: [], categories: [], favs: new Set(), terms: [], category: null, chipEls: new Map() };
-const rstate = { status: 'idle', repos: [], cards: new Map(), terms: [], sort: 'updated' };
+/* density: 表示の粒度（card=大粒 / table=中粒 / grid=小粒）。selected: 選択中のリポジトリの key（名前の小文字。並び順や検索で変わらない識別子）。
+   どちらも保存せず、リポジトリ画面を開いている間だけ保つ（並び順・検索語と同じ扱い） */
+const rstate = { status: 'idle', repos: [], views: { card: new Map(), table: new Map(), grid: new Map() }, list: [], terms: [], sort: 'updated', density: 'card', selected: null };
 let sitesReady = Promise.resolve();   // リポジトリ画面が sites.json（Pages リンク・説明の補完）を待つために使う
 
 /* ---------- ユーティリティ ---------- */
@@ -691,7 +822,7 @@ function openFirst() {
 
 function neighbour(from, key) {
   const links = [...document.querySelectorAll('.card-link')].filter((el) => el.getClientRects().length);   // 非表示セクションのカードは除外
-  const box = (el) => (el.closest('.card') || el).getBoundingClientRect();   // 題名の折り返し行数に左右されないよう、カード全体で位置を判定
+  const box = (el) => (el.closest('.card, .repo-item') || el).getBoundingClientRect();   // 題名の折り返し行数に左右されないよう、カード全体で位置を判定
   const r = box(from);
   const cx = r.left + r.width / 2, cy = r.top + r.height / 2;
   let best = null, bestScore = Infinity;
@@ -929,12 +1060,142 @@ function featuredCard(repo) {
     h('div', { class: 'card-foot' }, badges(repo), langLabel(repo), pushedLabel(repo), links));
 }
 
-function repoCard(repo) {
-  return h('article', { class: 'card repo' + (repo.pages ? ' has-pages' : ''), 'data-name': repo.name },
-    h('a', { class: 'card-link', href: repo.url, target: '_blank', rel: 'noopener noreferrer', title: repo.name }, repo.name),
-    h('span', { class: 'card-desc', title: repo.description }, repo.description),
-    h('div', { class: 'repo-meta' }, badges(repo), langLabel(repo), pushedLabel(repo)),
-    repo.pages ? h('div', { class: 'actions' }, pagesLink(repo)) : null);
+/* ---- 粒度（大粒=カード／中粒=表／小粒=格子）。同じリポジトリ情報から組み替え、識別子は repo.key（名前）で結ぶ ---- */
+
+const DENSITIES = {
+  card:  { name: '大粒', form: 'カード', note: '説明文まで読めます。' },
+  table: { name: '中粒', form: '表',     note: '名前・言語・最終Pushを列でそろえています。説明文は広い画面の右端の列、またはカード表示で読めます。' },
+  grid:  { name: '小粒', form: '格子',   note: '名前と状態（Fork・Archived）を見渡せます。言語・Push日・説明文はカードか表で読めます。' }
+};
+
+/* 番号ボタン: 選択の印を兼ねる。番号は現在の並びでの位置（並べ替えると変わる）。選択そのものは名前で保つ */
+function selButton(repo) {
+  const no = h('span', { class: 'no' });
+  const sel = h('button', { type: 'button', class: 'sel', 'aria-pressed': 'false' }, h('span', { class: 'mark', 'aria-hidden': 'true' }, '✓'), no);
+  sel.addEventListener('click', () => toggleSelect(repo.key));
+  return { sel, no };
+}
+
+function pushedCell(repo) {
+  if (repo.time == null) return h('span', { class: 'meta' }, 'Push履歴なし');
+  const d = new Date(repo.time);
+  return h('time', { class: 'meta', datetime: repo.pushedAt, title: `${jstDateTime.format(d)} JST` }, jstDate.format(d));
+}
+
+function buildView(repo, mode) {
+  const { sel, no } = selButton(repo);
+  const link = h('a', { class: 'card-link', href: repo.url, target: '_blank', rel: 'noopener noreferrer', title: repo.name }, repo.name);
+  const attrs = { 'data-name': repo.name, 'data-key': repo.key };
+  let el;
+  if (mode === 'table') {
+    el = h('tr', { class: 'repo-item', ...attrs },
+      h('td', { class: 'c-no' }, sel),
+      h('th', { class: 'c-name', scope: 'row' }, link, badges(repo),
+        h('div', { class: 'n-sub' }, langLabel(repo), pushedLabel(repo))),   // 狭幅で言語・Push日の列を畳むときだけ表示
+      h('td', { class: 'c-lang' }, repo.language || '—'),
+      h('td', { class: 'c-push' }, pushedCell(repo)),
+      h('td', { class: 'c-pages' }, repo.pages ? pagesLink(repo) : null),
+      h('td', { class: 'c-desc' }, h('span', { class: 'r-desc', title: repo.description }, repo.description)));
+  } else if (mode === 'grid') {
+    el = h('div', { class: 'repo-item rcell', ...attrs },
+      h('div', { class: 'r-head' }, sel, link),
+      h('div', { class: 'r-state' }, badges(repo), repo.pages ? pagesLink(repo) : null));
+  } else {
+    el = h('article', { class: 'card repo repo-item', ...attrs },
+      h('div', { class: 'r-head' }, sel, link),
+      h('span', { class: 'card-desc', title: repo.description }, repo.description),
+      h('div', { class: 'card-foot' }, badges(repo), langLabel(repo), pushedLabel(repo),
+        repo.pages ? h('div', { class: 'links' }, pagesLink(repo)) : null));
+  }
+  if (repo.key === rstate.selected) { el.classList.add('is-selected'); sel.setAttribute('aria-pressed', 'true'); }
+  return { el, no, sel };
+}
+
+function getView(repo, mode) {
+  const cache = rstate.views[mode];
+  if (!cache.has(repo.key)) cache.set(repo.key, buildView(repo, mode));
+  return cache.get(repo.key);
+}
+
+function setSelected(key) {
+  const prev = rstate.selected;
+  rstate.selected = key;
+  for (const k of [prev, key]) {
+    if (!k) continue;
+    for (const cache of Object.values(rstate.views)) {
+      const v = cache.get(k);
+      if (!v) continue;
+      v.el.classList.toggle('is-selected', k === key);
+      v.sel.setAttribute('aria-pressed', String(k === key));
+    }
+  }
+  renderSelect();
+}
+
+function toggleSelect(key) {
+  setSelected(rstate.selected === key ? null : key);
+}
+
+const itemOf = (key) => els.repoGrid.querySelector(`.repo-item[data-key="${CSS.escape(key)}"]`);
+
+/* 選択中の一件へ戻る（検索や並べ替えで離れた位置からでも、番号と名前で同じ項目に着く） */
+function jumpToSelected() {
+  const el = rstate.selected && itemOf(rstate.selected);
+  if (!el) return;
+  el.scrollIntoView({ block: 'center' });
+  const link = el.querySelector('.card-link');
+  if (link) link.focus({ preventScroll: true });
+}
+
+function renderSelect() {
+  const key = rstate.selected;
+  if (!key) {
+    els.repoSelect.replaceChildren(h('span', { class: 'sel-none' }, '番号のボタンで一件を選ぶと、粒度を切り替えても同じ位置で表示します。'));
+    return;
+  }
+  const repo = rstate.repos.find((r) => r.key === key);
+  const idx = rstate.list.findIndex((r) => r.key === key);
+  const kids = [h('span', { class: 'sel-now' }, h('span', { class: 'mark', 'aria-hidden': 'true' }, '✓'),
+    idx >= 0 ? `選択中 No.${padNo(idx + 1, rstate.list.length)} ${repo.name}` : `選択中 ${repo.name}（現在の検索結果にありません）`)];
+  if (idx >= 0) {
+    const go = h('button', { type: 'button', class: 'btn sm' }, '選択へ移動');
+    go.addEventListener('click', jumpToSelected);
+    kids.push(go);
+  }
+  const off = h('button', { type: 'button', class: 'btn sm' }, '選択を解除');
+  off.addEventListener('click', () => setSelected(null));
+  kids.push(off);
+  els.repoSelect.replaceChildren(...kids);
+}
+
+const padNo = (n, total) => String(n).padStart(Math.max(2, String(total).length), '0');
+
+/* 粒度を切り替える前に、画面上の基準にする項目の位置を控え、切替後に同じ画面位置へ合わせる。
+   基準は、選択中の項目（画面外なら切替後に画面中央へ寄せる）、なければ先頭に見えている項目。
+   一覧の高さが変わっても、見ていた対象から目が離れないようにする（切替ボタンは一覧の上にあり、奥を読んでいるときは画面外のため） */
+function findAnchor() {
+  const items = [...els.repoGrid.querySelectorAll('.repo-item')];
+  const top = Math.max(0, document.querySelector('.site-header').getBoundingClientRect().bottom);
+  const inView = (el) => { const r = el.getBoundingClientRect(); return r.bottom > top && r.top < window.innerHeight; };
+  const chosen = rstate.selected && items.find((el) => el.dataset.key === rstate.selected);
+  if (chosen) return { key: chosen.dataset.key, top: inView(chosen) ? chosen.getBoundingClientRect().top : null };
+  const first = items.find((el) => el.getBoundingClientRect().top >= top && inView(el));
+  return first ? { key: first.dataset.key, top: first.getBoundingClientRect().top } : null;
+}
+
+function restoreAnchor(a) {
+  const el = a && itemOf(a.key);
+  if (!el) return;
+  if (a.top == null) el.scrollIntoView({ block: 'center' });
+  else window.scrollBy(0, el.getBoundingClientRect().top - a.top);
+}
+
+function setDensity(mode) {
+  if (mode === rstate.density || !DENSITIES[mode]) return;
+  const anchor = findAnchor();
+  rstate.density = mode;
+  renderRepos();
+  restoreAnchor(anchor);
 }
 
 /* 更新が新しい順（pushed_at の降順。同時刻は名前順、日時なしは末尾）／名前順 */
@@ -952,12 +1213,33 @@ function renderRepos() {
   const searching = rstate.terms.length > 0;
   const query = els.rq.value.trim();
   const list = sortRepos(rstate.repos.filter((r) => rstate.terms.every((t) => r.hay.includes(t))), rstate.sort);
+  const mode = rstate.density;
+  rstate.list = list;
   els.repoCount.textContent = searching ? `${list.length} / ${rstate.repos.length}件` : `${list.length}件`;
-  els.repoGrid.replaceChildren(...list.map((r) => rstate.cards.get(r.key)));
+  const views = list.map((r, i) => {
+    const v = getView(r, mode);
+    const n = padNo(i + 1, list.length);
+    v.no.textContent = n;
+    v.sel.setAttribute('aria-label', `No.${n} ${r.name}を選択`);
+    return v.el;
+  });
+  els.repoGrid.className = { card: 'grid repo-grid', table: 'repo-tablewrap', grid: 'repo-lattice' }[mode];
+  els.repoGrid.replaceChildren(...(mode === 'table' && views.length ? [repoTable(views)] : views));
   els.sortChips.querySelectorAll('[data-sort]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.sort === rstate.sort)));
+  els.density.querySelectorAll('[data-density]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.density === mode)));
+  els.densityNote.textContent = `現在の粒度: ${DENSITIES[mode].name}（${DENSITIES[mode].form}）。${DENSITIES[mode].note}`;
+  renderSelect();
   if (list.length) els.repoEmpty.replaceChildren();
   else els.repoEmpty.replaceChildren(emptyBox(`「${query}」に一致するリポジトリはありません。名前や説明文の別のキーワードをお試しください。`,
     { label: '検索を解除', onClick: () => { clearRepoQuery(); els.rq.focus(); } }));
+}
+
+function repoTable(rows) {
+  const th = (cls, text) => h('th', { class: cls, scope: 'col' }, text);
+  return h('table', { class: 'repo-table' },
+    h('caption', { class: 'visually-hidden' }, '全リポジトリ（中粒の表。番号のボタンで選択）'),
+    h('thead', {}, h('tr', {}, th('c-no', 'No.'), th('c-name', '名前'), th('c-lang', '言語'), th('c-push', '最終Push'), th('c-pages', '公開サイト'), th('c-desc', '説明'))),
+    h('tbody', {}, rows));
 }
 
 function onRepoQuery() {
@@ -991,7 +1273,6 @@ async function loadRepos() {
   catch (e) { rstate.status = 'idle'; return showRepoError(e.message, e.detail, e.hint, true); }
 
   rstate.repos = parsed.repos;
-  rstate.cards = new Map(parsed.repos.map((r) => [r.key, repoCard(r)]));
 
   /* 代表作品: featured.json の並び順どおり。説明・リンクは取得済みのリポジトリ情報を使う */
   const notes = [];
@@ -1014,6 +1295,12 @@ async function loadRepos() {
     els.repoStamp.textContent = `データ取得 ${jstDateTime.format(new Date(parsed.generatedAt))} JST`;
   }
   els.sortChips.querySelectorAll('[data-sort]').forEach((b) => b.addEventListener('click', () => { rstate.sort = b.dataset.sort; renderRepos(); }));
+  els.density.querySelectorAll('[data-density]').forEach((b) => b.addEventListener('click', () => setDensity(b.dataset.density)));
+  els.repoGrid.addEventListener('click', (e) => {   // 番号ボタン以外（余白など）のクリックでも選択。リンク・ボタン・文字列の選択操作は妨げない
+    if (e.target.closest('a, button') || String(window.getSelection())) return;
+    const item = e.target.closest('.repo-item');
+    if (item) toggleSelect(item.dataset.key);
+  });
   els.repoLoading.hidden = true;
   els.repoSection.hidden = false;
   rstate.status = 'ready';
