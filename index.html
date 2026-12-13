@@ -23,8 +23,8 @@ try {
   --line-strong: light-dark(#8c8c8c, #8a8a8a);
   --text: light-dark(#1a1a1a, #ededed);
   --muted: light-dark(#595959, #b0b0b0);
-  --primary: light-dark(#0017c1, #9db4ff);
-  --primary-tint: light-dark(#e8f1fe, #1d2747);
+  --primary: light-dark(#97254d, #f3a6c1);
+  --primary-tint: light-dark(#fde6ec, #4a2837);
   --danger: light-dark(#d60000, #ff9a9a);
   --danger-tint: light-dark(#fdeeee, #3a1b1b);
   --focus-ink: light-dark(#1a1a1a, #ffffff);
@@ -201,6 +201,64 @@ footer kbd { font: 12px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace
   .theme button { height: 40px; }
   .card.repo.has-pages { --act-w: 88px; }
   .text-link, .card-foot .card-link { padding-block: 8px; }
+}
+/* 花垣（Webサイトタブ）: 用件のまとまりで探す。
+   色・字体・カード構成は #panel-sites に限定し、リポジトリタブの構造には触れない。
+   基準色（主色 #97254d／本文 #174936／地色 #ffede5／補助色 #e96a69）はライトの値。ダークは同じ役割で明度を反転した派生値。 */
+#panel-sites {
+  --hg-ground: light-dark(#ffede5, #26191d);
+  --hg-card: light-dark(#ffffff, #33242a);
+  --hg-card-hover: light-dark(#fff6f1, #3d2b32);
+  --hg-ink: light-dark(#174936, #f6ebe4);
+  --hg-leaf: light-dark(#174936, #8fd1ae);
+  --hg-muted: light-dark(#44594f, #cdbdb6);
+  --hg-line: light-dark(#a37566, #8c6a74);
+  --hg-line-soft: light-dark(#e6cfc4, #5a424a);
+  --hg-accent: light-dark(#e96a69, #f08583);   /* 装飾のみ。状態や意味は伝えない */
+  --serif: "Hiragino Mincho ProN", "Yu Mincho", "YuMincho", "Noto Serif JP", "BIZ UDPMincho", "MS PMincho", serif;
+  --bg: var(--hg-card); --hover: var(--hg-card-hover); --text: var(--hg-ink); --muted: var(--hg-muted);
+  --line: var(--hg-line); --line-strong: var(--hg-line);
+  color: var(--hg-ink);
+}
+/* まとまり（お気に入り／すべてのサイト）は一枚の地色の面にし、間は 32px あける */
+#panel-sites > section { margin-bottom: 32px; padding: 20px 24px 24px; background: var(--hg-ground); border-radius: 8px; }
+#panel-sites .section-head { margin-bottom: 20px; border-bottom: 2px solid var(--hg-leaf); }
+#panel-sites > section h2, #panel-sites .group h3 { font-family: var(--serif); color: var(--hg-leaf); }
+#panel-sites > section h2::before, #panel-sites .group h3::before {
+  content: ""; display: inline-block; width: 10px; height: 10px; margin-right: 10px; border-radius: 50%; background: var(--hg-accent); vertical-align: .05em;
+}
+#panel-sites > section h2 { font-size: 20px; }
+#all-grid.groups { display: grid; gap: 32px; }
+.group h3 { margin: 0 0 14px; padding-bottom: 6px; border-bottom: 1px solid var(--hg-leaf); font-size: 17px; line-height: 1.5; font-weight: 700; }
+.group h3 .count { margin-left: 8px; font-size: 13px; font-weight: 400; color: var(--hg-muted); font-variant-numeric: tabular-nums; }
+#panel-sites .grid { gap: 20px; }
+#panel-sites .empty { background: var(--hg-card); }
+
+/* 一枚に一用件: 上段にカテゴリと題名、下段に説明と操作。カード内は 16px、カード間はそれより広い 20px */
+#panel-sites .card { display: flex; flex-direction: column; align-items: stretch; gap: 10px; min-height: 0; padding: 16px; background: var(--hg-card); border-color: var(--hg-line); }
+#panel-sites .card:hover, #panel-sites .card:has(:focus-visible) { background: var(--hg-card-hover); border-color: var(--primary); box-shadow: 0 0 0 1px var(--primary); }   /* 外枠を強める */
+.card-cat { font-size: 12px; line-height: 1.5; font-weight: 700; letter-spacing: .04em; color: var(--hg-leaf); }
+.card-head { display: flex; align-items: flex-start; gap: 12px; }
+#panel-sites .tile { flex: none; grid-row: auto; margin-top: 2px; color: var(--hg-leaf); }
+/* 題名は省略せず折り返す。操作は下段へ移したので題名と重ならない */
+#panel-sites .card-link { min-width: 0; flex: 1; padding-right: 0; overflow: visible; text-overflow: clip; white-space: normal; overflow-wrap: anywhere; word-break: auto-phrase;
+  font-family: var(--serif); font-size: 17px; line-height: 1.45; }
+#panel-sites .card-desc { -webkit-line-clamp: 3; line-clamp: 3; color: var(--hg-muted); }
+#panel-sites .actions { position: relative; top: auto; right: auto; z-index: 1; flex-wrap: wrap; gap: 8px; margin-top: auto; padding-top: 12px; border-top: 1px dashed var(--hg-line-soft); }
+#panel-sites .act { width: auto; height: 36px; padding: 0 12px; display: inline-flex; align-items: center; gap: 6px; border: 1px solid var(--hg-line); background: transparent; color: var(--hg-ink); font-size: 14px; line-height: 1.4; white-space: nowrap; }
+#panel-sites .act:hover { background: var(--primary-tint); border-color: var(--primary); color: var(--primary); }
+#panel-sites .star { margin-left: auto; }
+/* お気に入り済み: 塗りの星 + 紅の枠・地 + 太字（色だけに頼らない） */
+#panel-sites .star[aria-pressed="true"] { border-color: var(--primary); box-shadow: inset 0 0 0 1px var(--primary); background: var(--primary-tint); color: var(--primary); font-weight: 700; }
+#panel-sites .star[aria-pressed="true"]:focus-visible { box-shadow: inset 0 0 0 1px var(--primary), 0 0 0 2px var(--focus-yellow); }
+@media (max-width: 640px) {
+  #panel-sites > section { padding: 16px 12px 20px; border-radius: 6px; }
+  #panel-sites .grid { gap: 16px; }
+  #panel-sites .card { padding: 14px; }
+  #all-grid.groups { gap: 28px; }
+}
+@media (pointer: coarse) {
+  #panel-sites .act { height: 44px; }
 }
 </style>
 </head>
@@ -519,7 +577,7 @@ function matches(site) {
   return state.terms.every((t) => site.hay.includes(t));
 }
 
-function card(site, section) {
+function card(site, section, showCategory = false) {
   const fav = state.favs.has(site.id);
   const tile = h('span', { class: 'tile' });
   if (ICONS[site.icon]) tile.append(svg(ICONS[site.icon]));
@@ -528,18 +586,28 @@ function card(site, section) {
   const link = h('a', { class: 'card-link', href: site.url, target: '_blank', rel: 'noopener noreferrer', title: site.name }, site.name);
 
   const star = h('button', { type: 'button', class: 'act star', 'aria-pressed': String(fav),
-    'aria-label': `${site.name}をお気に入り`, title: fav ? 'お気に入りを解除' : 'お気に入りに追加' }, svg(GLYPH_STAR));
+    'aria-label': `${site.name}をお気に入り`, title: fav ? 'お気に入りを解除' : 'お気に入りに追加' }, svg(GLYPH_STAR), h('span', {}, 'お気に入り'));
   star.addEventListener('click', () => toggleFav(site.id, section));
 
   const actions = h('div', { class: 'actions' });
   if (site.repo) {
     actions.append(h('a', { class: 'act', href: site.repo, target: '_blank', rel: 'noopener noreferrer',
-      'aria-label': `${site.name}のGitHubリポジトリを開く`, title: 'GitHubリポジトリ' }, svg(GLYPH_GITHUB)));
+      'aria-label': `${site.name}のGitHubリポジトリを開く`, title: 'GitHubリポジトリ' }, svg(GLYPH_GITHUB), h('span', {}, 'GitHub')));
   }
   actions.append(star);
 
   return h('article', { class: 'card' + (site.repo ? ' has-repo' : ''), 'data-id': site.id, 'data-section': section },
-    tile, link, h('span', { class: 'card-desc', title: site.description }, site.description), actions);
+    showCategory ? h('span', { class: 'card-cat' }, site.category) : null,
+    h('div', { class: 'card-head' }, tile, link),
+    h('span', { class: 'card-desc', title: site.description }, site.description), actions);
+}
+
+/* カテゴリごとのまとまり（「すべて」を検索なしで表示するときだけ使う） */
+function group(name, sites, i) {
+  const id = `grp-${i}`;
+  return h('div', { class: 'group', role: 'group', 'aria-labelledby': id },
+    h('h3', { id }, name, h('span', { class: 'count' }, `${sites.length}件`)),
+    h('div', { class: 'grid' }, sites.map((s) => card(s, 'all'))));
 }
 
 function emptyBox(msg, button) {
@@ -560,9 +628,9 @@ function render() {
   els.favSection.hidden = searching;
   if (!searching) {
     const favs = state.sites.filter((s) => state.favs.has(s.id));
-    els.favGrid.replaceChildren(...favs.map((s) => card(s, 'fav')));
+    els.favGrid.replaceChildren(...favs.map((s) => card(s, 'fav', true)));
     els.favCount.textContent = favs.length ? `${favs.length}` : '';
-    els.favEmpty.replaceChildren(favs.length ? '' : emptyBox('お気に入りはまだありません。カード右上の ☆ から登録できます。'));
+    els.favEmpty.replaceChildren(favs.length ? '' : emptyBox('お気に入りはまだありません。カードの「お気に入り」ボタンから登録できます。'));
   }
 
   /* カテゴリ（件数は検索語に連動） */
@@ -577,7 +645,12 @@ function render() {
   const list = base.filter((s) => state.category == null || s.category === state.category);
   els.allLabel.textContent = searching ? '検索結果' : (state.category ?? 'すべてのサイト');
   els.allCount.textContent = `${list.length}件`;
-  els.allGrid.replaceChildren(...list.map((s) => card(s, 'all')));
+  // 「すべて」を検索なしで見るときはカテゴリのまとまりに分け、それ以外（検索・カテゴリ絞り込み）は従来どおり一覧順
+  const grouped = !searching && state.category == null;
+  els.allGrid.className = grouped ? 'groups' : 'grid';
+  els.allGrid.replaceChildren(...(grouped
+    ? state.categories.map((c, i) => group(c, list.filter((s) => s.category === c), i)).filter((g) => g.querySelector('.card'))
+    : list.map((s) => card(s, 'all', searching))));
   if (list.length) {
     els.allEmpty.replaceChildren();
   } else if (searching && state.category != null && base.length) {
@@ -618,12 +691,13 @@ function openFirst() {
 
 function neighbour(from, key) {
   const links = [...document.querySelectorAll('.card-link')].filter((el) => el.getClientRects().length);   // 非表示セクションのカードは除外
-  const r = from.getBoundingClientRect();
+  const box = (el) => (el.closest('.card') || el).getBoundingClientRect();   // 題名の折り返し行数に左右されないよう、カード全体で位置を判定
+  const r = box(from);
   const cx = r.left + r.width / 2, cy = r.top + r.height / 2;
   let best = null, bestScore = Infinity;
   for (const el of links) {
     if (el === from) continue;
-    const b = el.getBoundingClientRect();
+    const b = box(el);
     const dx = b.left + b.width / 2 - cx, dy = b.top + b.height / 2 - cy;
     let ok, score;
     if (key === 'ArrowRight')     { ok = dx > 4 && Math.abs(dy) < r.height / 2; score = dx; }
