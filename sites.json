@@ -181,6 +181,16 @@
       "favorite": false
     },
     {
+      "id": "itoman-design",
+      "name": "糸満意匠室",
+      "description": "糸満の風土を題材にした非公式の行政UIデザイン研究。デザインの比較とAgent Skillsの利用が可能",
+      "url": "https://yantkys.github.io/itoman-design/",
+      "repo": "https://github.com/YanTKYS/itoman-design",
+      "category": "ツール",
+      "icon": "compass",
+      "favorite": false
+    },
+    {
       "id": "okinawa-dx-report",
       "name": "沖縄県内11市 DX推進体制比較",
       "description": "沖縄県内11市のDX推進体制や取組状況を比較・分析するレポート",
@@ -203,7 +213,7 @@
     {
       "id": "poc-lab",
       "name": "PoC Lab",
-      "description": "PeleとMermaid.jsの比較など、技術検証の結果を閲覧・比較するサイト",
+      "description": "技術検証や庁内照会・回答集約などのWeb試作（デモ）を閲覧・体験できるサイト",
       "url": "https://yantkys.github.io/poc-lab/",
       "repo": "https://github.com/YanTKYS/poc-lab",
       "category": "ツール",
