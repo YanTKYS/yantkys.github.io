@@ -92,10 +92,10 @@
     },
     {
       "id": "lg-toolkit-guide",
-      "name": "lg_toolkit_guide",
+      "name": "lg-toolkit-guide",
       "description": "庁内・閉域向けツールの開発ガイド集",
-      "url": "https://yantkys.github.io/lg_toolkit_guide/",
-      "repo": "https://github.com/YanTKYS/lg_toolkit_guide",
+      "url": "https://yantkys.github.io/lg-toolkit-guide/",
+      "repo": "https://github.com/YanTKYS/lg-toolkit-guide",
       "category": "ナレッジ",
       "icon": "compass",
       "favorite": false
