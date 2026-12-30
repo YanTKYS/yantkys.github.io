@@ -63,7 +63,7 @@ const P = 'okinawa-patterns/assets/', I = 'okinawa-icons/icons/';
 const copies = {
   'pattern-breeze': P + 'breeze', 'pattern-blossom': P + 'blossom', 'pattern-gettou': P + 'gettou', 'pattern-reeffish': P + 'reeffish',
   'pattern-turtle': P + 'turtle', 'pattern-indigo': P + 'indigo', 'pattern-hibiscus': P + 'hibiscus',
-  'pattern-band-flowerhat': P + 'flowerhat', 'pattern-band-karate': P + 'karate', 'pattern-band-roof': P + 'roof',
+  'pattern-band-flowerhat': P + 'flowerhat', 'pattern-band-karate': P + 'karate',
   'icon-shisa-outline': I + 'outline/shisa', 'icon-shisa-solid': I + 'solid/shisa', 'icon-shisa-color': I + 'color/shisa'
 };
 
