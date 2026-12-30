@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+<title>藍のかすり</title>
+<rect x="0" y="0" width="128" height="128" fill="#153954"/>
+<rect x="10" y="27" width="4" height="12" fill="#fff7e4"/>
+<rect x="15" y="20" width="4" height="22" fill="#fff7e4"/>
+<rect x="20" y="17" width="4" height="32" fill="#fff7e4"/>
+<rect x="25" y="10" width="4" height="42" fill="#f7b643"/>
+<rect x="30" y="7" width="4" height="52" fill="#f7b643"/>
+<rect x="35" y="10" width="4" height="42" fill="#f7b643"/>
+<rect x="40" y="17" width="4" height="32" fill="#fff7e4"/>
+<rect x="45" y="20" width="4" height="22" fill="#fff7e4"/>
+<rect x="50" y="27" width="4" height="12" fill="#fff7e4"/>
+<rect x="74" y="91" width="4" height="12" fill="#fff7e4"/>
+<rect x="79" y="84" width="4" height="22" fill="#fff7e4"/>
+<rect x="84" y="81" width="4" height="32" fill="#fff7e4"/>
+<rect x="89" y="74" width="4" height="42" fill="#f7b643"/>
+<rect x="94" y="71" width="4" height="52" fill="#f7b643"/>
+<rect x="99" y="74" width="4" height="42" fill="#f7b643"/>
+<rect x="104" y="81" width="4" height="32" fill="#fff7e4"/>
+<rect x="109" y="84" width="4" height="22" fill="#fff7e4"/>
+<rect x="114" y="91" width="4" height="12" fill="#fff7e4"/>
+<rect x="10" y="91" width="4" height="12" fill="#46879b"/>
+<rect x="15" y="84" width="4" height="22" fill="#46879b"/>
+<rect x="20" y="81" width="4" height="32" fill="#46879b"/>
+<rect x="25" y="74" width="4" height="42" fill="#fff7e4"/>
+<rect x="30" y="71" width="4" height="52" fill="#fff7e4"/>
+<rect x="35" y="74" width="4" height="42" fill="#fff7e4"/>
+<rect x="40" y="81" width="4" height="32" fill="#46879b"/>
+<rect x="45" y="84" width="4" height="22" fill="#46879b"/>
+<rect x="50" y="91" width="4" height="12" fill="#46879b"/>
+<rect x="74" y="27" width="4" height="12" fill="#46879b"/>
+<rect x="79" y="20" width="4" height="22" fill="#46879b"/>
+<rect x="84" y="17" width="4" height="32" fill="#46879b"/>
+<rect x="89" y="10" width="4" height="42" fill="#fff7e4"/>
+<rect x="94" y="7" width="4" height="52" fill="#fff7e4"/>
+<rect x="99" y="10" width="4" height="42" fill="#fff7e4"/>
+<rect x="104" y="17" width="4" height="32" fill="#46879b"/>
+<rect x="109" y="20" width="4" height="22" fill="#46879b"/>
+<rect x="114" y="27" width="4" height="12" fill="#46879b"/>
+<rect x="0" y="62" width="128" height="1" fill="#69919b"/>
+<rect x="62" y="0" width="1" height="128" fill="#69919b"/>
+</svg>

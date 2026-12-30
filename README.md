@@ -1,6 +1,6 @@
 # yantkys.github.io
 
-GitHub Pages で公開している個人用サイトへ素早くアクセスするための静的ランチャーと、GitHub 公開リポジトリのポートフォリオです。
+GitHub Pages で公開している個人用サイトへ素早くアクセスするための静的ランチャーと、GitHub 公開リポジトリ・デザイン作品のポートフォリオです。
 公開URL: <https://yantkys.github.io/>
 
 HTML・CSS・JavaScript のみで実装しており、フレームワーク、外部CDN、データベース、認証は使いません。
@@ -10,15 +10,20 @@ HTML・CSS・JavaScript のみで実装しており、フレームワーク、�
 
 ## 画面構成
 
-画面上部のタブで 2 つの画面を切り替えます（ページの再読み込みはありません）。初期表示は「Webサイト」です。
-`#repos` を付けた URL（`https://yantkys.github.io/#repos`）で「リポジトリ」を直接開けます。
+画面上部のタブで 3 つの画面を切り替えます（ページの再読み込みはありません）。初期表示は「Webサイト」です。
+次の URL で各タブを直接開けます。
+
+- リポジトリ: <https://yantkys.github.io/#repos>
+- デザイン: <https://yantkys.github.io/#design>
+- デザインの各作品: `https://yantkys.github.io/#design/<作品の id>`（例: <https://yantkys.github.io/#design/okinawa-patterns>）
 
 | タブ | 内容 |
 | --- | --- |
 | **Webサイト** | 従来のランチャー。お気に入り・サイト検索・カテゴリ絞り込み・カード一覧 |
 | **リポジトリ** | 「代表作品」（手動選定）と「全リポジトリ」（自動取得）のポートフォリオ |
+| **デザイン** | デザイン作品5件を、実際の画面と素材で紹介する作品集 |
 
-検索ボックスはタブごとに独立しています（切り替えても入力内容は混ざりません）。
+検索ボックスはタブごとに独立しています（切り替えても入力内容は混ざりません）。「デザイン」には検索がありません。
 
 ## 構成
 
@@ -27,9 +32,12 @@ HTML・CSS・JavaScript のみで実装しており、フレームワーク、�
 | `index.html` | 画面本体（CSS・JavaScript を内包） |
 | `sites.json` | 登録サイトの一覧（Webサイトタブ）。**サイトの追加・削除・変更はこのファイルの編集だけで完結します** |
 | `featured.json` | 代表作品に表示するリポジトリ名と表示順。**代表作品の変更はこのファイルの編集だけで完結します** |
+| `designs.json` | デザインタブの紹介文・掲載順・リンク・図版。**作品の追加や変更はこのファイルと `images/design/` で行います** |
+| `images/design/` | デザインタブの図版（[出典・権利・更新方法](docs/design-images.md)） |
 | `repositories.json` | 公開リポジトリの一覧。**Actions が生成する**ためリポジトリには含めません |
 | `scripts/fetch-repos.mjs` | GitHub REST API から `repositories.json` を生成（依存パッケージなし、Node.js 20 以上） |
-| `scripts/check-data.mjs` | 配信するデータファイルの形式検証 |
+| `scripts/check-data.mjs` | 配信するデータファイルの形式と、デザインタブの図版の検証 |
+| `scripts/build-design-images.mjs` | デザインタブの図版を紹介先の clone から作り直す道具（手元で使用。Playwright が必要） |
 | `.github/workflows/pages.yml` | データ生成と GitHub Pages へのデプロイ |
 
 ## Webサイトタブ
@@ -40,6 +48,8 @@ HTML・CSS・JavaScript のみで実装しており、フレームワーク、�
 - **テーマ**: システム設定／ライト／ダークの切替（初期値はシステム設定に追従。両タブ共通）
 
 ### キーボード操作
+
+検索とカード移動のキーは「Webサイト」と「リポジトリ」で使えます。「デザイン」で使えるのはタブの切り替えだけです。
 
 | キー | 動作 |
 | --- | --- |
@@ -87,6 +97,40 @@ YanTKYS が所有する**公開**リポジトリをすべて表示します。Fo
 - **選択**: 各項目の番号ボタン（表・格子では余白のクリックでも）で一件を選べます。選択中は藍の面と ✓ で示し、粒度を切り替えても同じリポジトリが同じ画面位置に来ます（選択がなければ、先頭に見えている項目に合わせます）。「選択へ移動」で選択中の一件に戻れます。選択は名前で保つため、並べ替えや検索をしても別のリポジトリに移りません（番号は現在の並びでの位置です）。検索結果にない場合はその旨を表示し、検索を解除すると元の位置に戻ります
 - 代表作品は粒度の切替の対象外で、常に上段のカードで表示します
 
+## デザインタブ
+
+デザイン作品を手動で選び、手動の順序で紹介します。表示に使うのは `designs.json` と `images/design/` だけで、`repositories.json` や `sites.json` の状態には左右されません。ここで紹介した作品も、リポジトリタブの一覧にはそのまま載ります。
+
+### 作品を追加・変更する
+
+`designs.json` を編集し、`node scripts/check-data.mjs` で確かめてから `main` に反映します。`fields`（分野）の並びと、その中の `works`（作品）の並びが、そのまま掲載順と表紙の目次の順になります。
+
+| 作品の項目 | 必須 | 説明 |
+| --- | --- | --- |
+| `id` | ○ | 半角英小文字・数字・ハイフン。直接リンク `#design/<id>` に使うため、公開後は変えないでください |
+| `name` / `kind` / `tagline` | ○ | 作品名／目次に添える種別／見出しの一文 |
+| `tone` | | 背景の面。`sea`（深い緑）、`sky`（淡い水色）。省略時は無地 |
+| `cover` | ○ | 目次の絵。図版と同じ書き方で、`"fit": "contain"` を付けると切り抜かずに収めます |
+| `body` | ○ | 紹介文。段落ごとの配列 |
+| `plates` | ○ | 図版のまとまり。`layout` で組み方を選び、`figures` に図版を並べます |
+| `links` | ○ | リンク。`"primary": true` の1件をボタンで表示します |
+| `terms` | ○ | 利用条件の要約 `text` と、正本の `url` |
+
+`layout` は `compare`（同じ画面を2列で比較）、`pair`（段をずらした2枚）、`requests`（依頼の言葉と画面）、`styles`（3スタイル）、`wall`（全幅の1枚）、`swatches`（画面幅いっぱいの文様）、`paper`（A4縦1点と、右に積む図版）、`tones`（3つの配色）です。省略すると、幅に合わせて並べます。
+
+| 図版の項目 | 必須 | 説明 |
+| --- | --- | --- |
+| `src` / `size` | ○ | `images/` の中のファイルと `[幅, 高さ]`。実物と寸法が違うと検証が失敗します |
+| `narrow` / `narrowSize` | | 幅 640px 以下で差し替える画像 |
+| `type` | | `tile`（SVG を敷き詰める。`tile` に1枚の幅を px で指定）、`tint`（単色アイコンを文字色で塗る）。どちらも `size` は不要です |
+| `alt` | ○ | 代替テキスト |
+| `name` / `note` | | 図版の名前と説明 |
+| `credit` | ○ | 出典。`credits` の `id` を指定します |
+
+### 図版の扱い
+
+外部の画像は読み込まず、権利を確認した図版だけを `images/design/` に置いて配信します。公開リポジトリの画像でも、許諾の対象外なら使いません。図版を足す・差し替えるときは、[図版の出典・権利・更新方法](docs/design-images.md)に記録してください。件数や版番号を紹介文に書くときは、そのときの公開内容に合わせます。
+
 ## データの自動更新（GitHub Actions）
 
 `.github/workflows/pages.yml` が次のタイミングで実行されます。
@@ -98,7 +142,7 @@ YanTKYS が所有する**公開**リポジトリをすべて表示します。Fo
 
 処理の流れ:
 
-1. `index.html` `sites.json` `featured.json` を `_site/` にまとめる
+1. `index.html` `sites.json` `featured.json` `designs.json` `images/` を `_site/` にまとめる
 2. `scripts/fetch-repos.mjs` が `GET /users/YanTKYS/repos?type=owner` をページネーション付きで全件取得し、必要な項目だけを抽出して `_site/repositories.json` を生成する（認証は `GITHUB_TOKEN` のみ。PAT や追加の Secrets は不要。100 件ごとに 1 リクエスト）
 3. `scripts/check-data.mjs` でデータ形式を検証する
 4. `_site/` を GitHub Pages へデプロイする（同じ実行内で公開するため、生成データは確実に反映されます）
@@ -160,7 +204,7 @@ Source を切り替えてから最初のデプロイが完了するまでは、�
 
 - 表示は常にテキストとして描画し、HTML は解釈しません。
 - 必須項目の欠落、`id` の重複、不正な `url`（`javascript:` など）の定義は読み飛ばし、画面上部に理由を表示します。`repo` が GitHub 以外の場合は、リンクのみ表示しません。
-- `sites.json` / `repositories.json` / `featured.json` の取得失敗（HTTPエラー、通信エラー）、JSON 構文エラー、形式不正は、原因と対処を画面に表示します。エラーは該当タブ内に表示され、もう一方のタブには影響しません。
+- `sites.json` / `repositories.json` / `featured.json` / `designs.json` の取得失敗（HTTPエラー、通信エラー）、JSON 構文エラー、形式不正は、原因と対処を画面に表示します。エラーは該当タブ内に表示され、ほかのタブには影響しません。
 
 ## 個人設定
 
@@ -180,4 +224,4 @@ python3 -m http.server 8000
 # http://localhost:8000/ を開く
 ```
 
-サイトの追加・変更は `sites.json`、代表作品の変更は `featured.json` を編集して `main` へ push するだけです。
+サイトの追加・変更は `sites.json`、代表作品の変更は `featured.json`、デザインタブの変更は `designs.json` を編集して `main` へ push するだけです。

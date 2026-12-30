@@ -1,0 +1,500 @@
+{
+  "name": "YanTKYS Design",
+  "headline": [
+    "画面を研究し、",
+    "沖縄を図案にする。"
+  ],
+  "lead": "行政の画面を題材にしたUIデザインの研究と、沖縄・糸満の風土から描いたグラフィック素材。個人で制作し、公開している作品を紹介します。",
+  "fields": [
+    {
+      "id": "ui",
+      "name": "UIデザイン・研究",
+      "text": "同じ業務の画面を、考え方の違うデザインで作り比べる研究です。Design Labで比べ、糸満意匠室では土地の風景を画面の構造に読み替えました。Design Labで生まれた独自デザインは、Design Skillsとして配布しています。",
+      "works": [
+        {
+          "id": "design-lab",
+          "name": "Design Lab",
+          "kind": "画面の比較研究",
+          "tagline": "同じ申請一覧を、考え方の違うデザインで。",
+          "cover": {
+            "src": "images/design/cover-lab.webp",
+            "size": [700, 904]
+          },
+          "body": [
+            "架空の自治体の申請管理システムを、データも機能もそろえたまま15のデザインで作り分けました。公開されているデザインシステムの考え方を参考にした独自実装が8案、独自のデザインが7案。一覧・入力フォーム・ダッシュボードの3画面を左右に並べ、操作しながら比べられます。",
+            "下の4枚は独自デザインの申請一覧です。71件の申請データは共通で、違うのは見せ方と読む順序です。"
+          ],
+          "plates": [
+            {
+              "layout": "compare",
+              "figures": [
+                {
+                  "src": "images/design/lab-orihon.webp",
+                  "size": [1229, 1277],
+                  "narrow": "images/design/lab-orihon-narrow.webp",
+                  "narrowSize": [768, 786],
+                  "name": "折本",
+                  "note": "縦組みの面を、右から左へ読む",
+                  "alt": "折本の申請一覧。生成りの地に、申請者名を縦組みにした葡萄色の面が、折り畳んだ紙のように右から左へ並ぶ",
+                  "credit": "design-lab"
+                },
+                {
+                  "src": "images/design/lab-shore.webp",
+                  "size": [1229, 1277],
+                  "narrow": "images/design/lab-shore-narrow.webp",
+                  "narrowSize": [750, 1040],
+                  "name": "汀線",
+                  "note": "水際の曲線と淡い緑で、つながりを示す",
+                  "alt": "汀線の申請一覧。見出しの右に緑の等高線が広がり、選択中の状態は淡い緑の面で示される",
+                  "credit": "design-lab"
+                },
+                {
+                  "src": "images/design/lab-riso.webp",
+                  "size": [1229, 1011],
+                  "narrow": "images/design/lab-riso-narrow.webp",
+                  "narrowSize": [750, 1060],
+                  "name": "二色刷り",
+                  "note": "青の版に、ピンクの版をずらして重ねる",
+                  "alt": "二色刷りの申請一覧。青い文字と罫線に、見出しだけ蛍光ピンクの版ずれが付き、右上に網点が広がる",
+                  "credit": "design-lab"
+                },
+                {
+                  "src": "images/design/lab-signage.webp",
+                  "size": [1229, 1011],
+                  "narrow": "images/design/lab-signage-narrow.webp",
+                  "narrowSize": [750, 1200],
+                  "name": "標示盤",
+                  "note": "選んだ状態だけを、琥珀で点灯する",
+                  "alt": "標示盤の申請一覧。暗い盤面に処理状態ごとの件数がドット文字で並び、選択中の「すべて」だけが琥珀色に光る",
+                  "credit": "design-lab"
+                }
+              ]
+            }
+          ],
+          "links": [
+            {
+              "label": "15のデザインを比較する",
+              "url": "https://yantkys.github.io/design-lab/",
+              "primary": true
+            },
+            {
+              "label": "PDF変換やエディタの画面を比べる",
+              "url": "https://yantkys.github.io/design-lab/utilities/"
+            },
+            {
+              "label": "GitHub",
+              "url": "https://github.com/YanTKYS/design-lab"
+            }
+          ],
+          "terms": {
+            "text": "自作の実装と文書はMIT。画面写真などの画像と、参考にしたデザインシステムの名称・商標・コード・資料は対象外です。参考にした8案も公式のものではなく、準拠を示すものでもありません。",
+            "url": "https://github.com/YanTKYS/design-lab#ライセンス"
+          }
+        },
+        {
+          "id": "itoman-design",
+          "name": "糸満意匠室",
+          "kind": "行政UIの研究",
+          "tagline": "風景を飾りにせず、画面の構造にする。",
+          "tone": "sea",
+          "cover": {
+            "src": "images/design/cover-itoman.webp",
+            "size": [780, 990]
+          },
+          "body": [
+            "糸満の海や畑、行事の姿を、情報の並べ方や操作の手がかりに置き換えた行政UIの研究です。30案それぞれに、市民向けポータル・電子申請・庁内業務・ダッシュボードの4画面があります。",
+            "この2枚は、どちらも4〜6月に受け付けた54件の集計です。畑の灯りは件数の濃淡になり、競漕のレーンは分野ごとの進み具合になりました。"
+          ],
+          "plates": [
+            {
+              "layout": "pair",
+              "figures": [
+                {
+                  "src": "images/design/itoman-kikubatake.webp",
+                  "size": [1376, 1293],
+                  "narrow": "images/design/itoman-kikubatake-narrow.webp",
+                  "narrowSize": [780, 1104],
+                  "name": "菊畑の灯り",
+                  "note": "電照菊の畑から。分野と月が交わるマスを、件数が多いほど明るく灯す",
+                  "alt": "菊畑の灯りのダッシュボード。濃紺の地に、3つの分野と4・5・6月が交わるマスが並び、件数の多いマスほど明るい黄色になる",
+                  "credit": "itoman-design"
+                },
+                {
+                  "src": "images/design/itoman-hare.webp",
+                  "size": [1376, 1190],
+                  "narrow": "images/design/itoman-hare-narrow.webp",
+                  "narrowSize": [780, 1132],
+                  "name": "三村のハーレー",
+                  "note": "三つの村の舟が競う糸満ハーレーから。分野をレーンに分け、同じ目盛りで比べる",
+                  "alt": "三村のハーレーのダッシュボード。赤・青・黄土色の3本のレーンに、分野ごとの受付件数と完了率を同じ目盛りで並べる",
+                  "credit": "itoman-design"
+                }
+              ]
+            }
+          ],
+          "links": [
+            {
+              "label": "この2案を操作して比べる",
+              "url": "https://yantkys.github.io/itoman-design/?compare=light,hare&scene=quarter#systems",
+              "primary": true
+            },
+            {
+              "label": "30案から選ぶ",
+              "url": "https://yantkys.github.io/itoman-design/#systems"
+            },
+            {
+              "label": "GitHub",
+              "url": "https://github.com/YanTKYS/itoman-design"
+            }
+          ],
+          "terms": {
+            "text": "個人による非公式の研究で、糸満市の公式デザインや事業ではありません。自作のソースコード、設計資料、30案のAgent SkillsはMIT。サイトの図版とREADMEの画像、参照した外部資料は対象外です。",
+            "url": "https://github.com/YanTKYS/itoman-design#ライセンス"
+          }
+        },
+        {
+          "id": "design-skills",
+          "name": "Design Skills",
+          "kind": "AIエージェント向けSkill",
+          "tagline": "デザインの名前が、AIへの指示になる。",
+          "cover": {
+            "src": "images/design/cover-skills.webp",
+            "size": [686, 880]
+          },
+          "body": [
+            "Design Labで作った7つの独自デザインを、AIエージェントが別のアプリに当てはめるためのAgent Skillにまとめました。使うSkillのフォルダーをアプリにコピーし、デザインの名前を指定して頼みます。",
+            "下は、それぞれを別の業務に当てはめた適用見本です。画面も数値もすべて架空です。"
+          ],
+          "plates": [
+            {
+              "layout": "requests",
+              "figures": [
+                {
+                  "src": "images/design/skill-signage.webp",
+                  "size": [1536, 1110],
+                  "narrow": "images/design/skill-signage-narrow.webp",
+                  "narrowSize": [750, 1024],
+                  "name": "「標示盤で」",
+                  "note": "窓口の呼び出し。いま呼んでいる窓口だけが灯る",
+                  "alt": "標示盤を窓口の呼び出し画面に当てはめた見本。暗い盤面で、呼び出し中の窓口1だけが琥珀色に点灯し、番号39をドット文字で示す",
+                  "credit": "design-skills"
+                },
+                {
+                  "src": "images/design/skill-orihon.webp",
+                  "size": [1536, 992],
+                  "narrow": "images/design/skill-orihon-narrow.webp",
+                  "narrowSize": [928, 836],
+                  "name": "「折本で」",
+                  "note": "部屋の予約台帳。一日の予約を、右から順にめくる",
+                  "alt": "折本を部屋の予約台帳に当てはめた見本。予約した団体名が縦組みの面になり、時刻の順に右から左へ並ぶ",
+                  "credit": "design-skills"
+                },
+                {
+                  "src": "images/design/skill-stencil.webp",
+                  "size": [1792, 1264],
+                  "narrow": "images/design/skill-stencil-narrow.webp",
+                  "narrowSize": [750, 1140],
+                  "name": "「型と彩で」",
+                  "note": "市民講座の申込。まとまりごとに色と輪郭を変える",
+                  "alt": "型と彩を市民講座の申込画面に当てはめた見本。藍の手順欄に花枝が伸び、申込者と講座の欄は対角の角だけが丸い",
+                  "credit": "design-skills"
+                }
+              ]
+            }
+          ],
+          "links": [
+            {
+              "label": "Skillを入手する",
+              "url": "https://github.com/YanTKYS/design-skills/releases/latest",
+              "primary": true
+            },
+            {
+              "label": "導入ガイドを読む",
+              "url": "https://github.com/YanTKYS/design-skills/blob/main/docs/guide.md"
+            },
+            {
+              "label": "GitHub",
+              "url": "https://github.com/YanTKYS/design-skills"
+            }
+          ],
+          "terms": {
+            "text": "リポジトリのファイルはMIT。Skillをコピーするときは、同梱のLICENSEも一緒に残してください。Design Labの比較サイトや、公開デザインシステムの素材には及びません。",
+            "url": "https://github.com/YanTKYS/design-skills#ライセンス"
+          }
+        }
+      ]
+    },
+    {
+      "id": "graphic",
+      "name": "グラフィック・デザイン素材",
+      "text": "沖縄と糸満の自然、文化、食、暮らしを、すぐに使える図案にしています。題材を一つずつ小さく描いたのがアイコン、繰り返して面や帯に広げたのが文様です。",
+      "works": [
+        {
+          "id": "okinawa-icons",
+          "name": "沖縄・糸満アイコン",
+          "kind": "アイコン素材",
+          "tagline": "島の暮らしを、小さな絵にする。",
+          "tone": "sky",
+          "cover": {
+            "src": "images/design/icon-shisa-color.svg",
+            "size": [48, 48],
+            "fit": "contain"
+          },
+          "body": [
+            "シーサー、三線、沖縄そば、サバニ。沖縄と糸満の文化・自然・食・海・建築から50題材を選び、3つのスタイルで描いた150点のアイコンです。広報紙や掲示物、資料、WebにSVGと透過PNGで使えます。"
+          ],
+          "plates": [
+            {
+              "layout": "styles",
+              "figures": [
+                {
+                  "type": "tint",
+                  "src": "images/design/icon-shisa-outline.svg",
+                  "size": [24, 24],
+                  "name": "Outline",
+                  "note": "線で描く。細部まで見せたいときに",
+                  "alt": "線で描いたシーサーのアイコン",
+                  "credit": "okinawa-icons"
+                },
+                {
+                  "type": "tint",
+                  "src": "images/design/icon-shisa-solid.svg",
+                  "size": [24, 24],
+                  "name": "Solid",
+                  "note": "面で描く。小さく、文字に添えるときに",
+                  "alt": "面で描いたシーサーのアイコン",
+                  "credit": "okinawa-icons"
+                },
+                {
+                  "src": "images/design/icon-shisa-color.svg",
+                  "size": [48, 48],
+                  "name": "Color",
+                  "note": "配色つき。見出しや装飾に",
+                  "alt": "赤茶と橙で彩色したシーサーのアイコン",
+                  "credit": "okinawa-icons"
+                }
+              ]
+            },
+            {
+              "layout": "wall",
+              "figures": [
+                {
+                  "src": "images/design/icon-wall.svg",
+                  "size": [720, 360],
+                  "narrow": "images/design/icon-wall-narrow.svg",
+                  "narrowSize": [360, 720],
+                  "name": "全50題材",
+                  "note": "Colorスタイル",
+                  "alt": "Colorスタイルのアイコン50点の一覧。シーサー、三線、ハイビスカス、ハーレー舟、ゴーヤー、沖縄そば、赤瓦屋根、サンゴ、首里城正殿、ヤンバルクイナ、グルクン、マンゴーなど",
+                  "credit": "okinawa-icons"
+                }
+              ]
+            }
+          ],
+          "links": [
+            {
+              "label": "ギャラリーで探す",
+              "url": "https://yantkys.github.io/okinawa-icons/",
+              "primary": true
+            },
+            {
+              "label": "SVGをまとめて入手する",
+              "url": "https://github.com/YanTKYS/okinawa-icons/releases/latest"
+            },
+            {
+              "label": "GitHub",
+              "url": "https://github.com/YanTKYS/okinawa-icons"
+            }
+          ],
+          "terms": {
+            "text": "収録アイコンはCC0 1.0で、作者の表示なしに商用や改変もできます。コードと文書はMIT。試作品や保留中の題材、第三者のデータは対象外です。自治体や団体の公認を受けたものではありません。",
+            "url": "https://github.com/YanTKYS/okinawa-icons/blob/main/LICENSE.md"
+          }
+        },
+        {
+          "id": "okinawa-patterns",
+          "name": "沖縄文様集",
+          "kind": "文様・罫線・背景素材",
+          "tagline": "紙の余白に、島の色を敷く。",
+          "cover": {
+            "type": "tile",
+            "src": "images/design/pattern-breeze.svg",
+            "tile": 112
+          },
+          "body": [
+            "花ブロックを抜ける風、月桃の葉脈、港の朝。沖縄の風土から描いた60題材を、繰り返して使う文様、紙面を区切る罫線・帯、文字を載せる背景に仕立てました。",
+            "どの図案にも原色・淡色・単色があり、背景は16:9とA4の縦横に対応します。全部で270通り。SVGとPNGで使えます。"
+          ],
+          "plates": [
+            {
+              "layout": "swatches",
+              "figures": [
+                {
+                  "type": "tile",
+                  "src": "images/design/pattern-blossom.svg",
+                  "tile": 200,
+                  "name": "紅型の花影",
+                  "alt": "黄色の地に赤と白の五弁花と葉の枝を散らした文様",
+                  "credit": "patterns"
+                },
+                {
+                  "type": "tile",
+                  "src": "images/design/pattern-gettou.svg",
+                  "tile": 180,
+                  "name": "月桃の葉脈",
+                  "alt": "深緑の地に月桃の長い葉を斜めに交差させ、白い蕾を垂らした文様",
+                  "credit": "patterns"
+                },
+                {
+                  "type": "tile",
+                  "src": "images/design/pattern-turtle.svg",
+                  "tile": 240,
+                  "name": "ウミガメの遊泳",
+                  "alt": "青緑の地に大小のウミガメが向かい合って泳ぐ文様",
+                  "credit": "patterns"
+                },
+                {
+                  "type": "tile",
+                  "src": "images/design/pattern-indigo.svg",
+                  "tile": 150,
+                  "name": "藍のかすり",
+                  "alt": "濃い藍の地に、長さの違う糸を束ねた菱形が並ぶ文様",
+                  "credit": "patterns"
+                },
+                {
+                  "type": "tile",
+                  "src": "images/design/pattern-reeffish.svg",
+                  "tile": 240,
+                  "name": "サンゴ礁の魚たち",
+                  "alt": "水色の地に、縞や斑の違う魚が同じ流れに乗って泳ぐ文様",
+                  "credit": "patterns"
+                }
+              ]
+            },
+            {
+              "layout": "paper",
+              "figures": [
+                {
+                  "src": "images/design/pattern-flyer.webp",
+                  "size": [1152, 1629],
+                  "name": "A4の案内に",
+                  "note": "背景「糸満の港の朝」",
+                  "alt": "A4縦の写生会の案内の見本。朝焼けの港と漁船の背景の上に「朝の港を、描きに行く。」と大きく題字を置く",
+                  "credit": "patterns-paper"
+                },
+                {
+                  "src": "images/design/pattern-slide.webp",
+                  "size": [1536, 864],
+                  "name": "スライドの表紙に",
+                  "note": "背景「珊瑚の夜」",
+                  "alt": "16:9のスライド表紙の見本。紺色の地の両端に珊瑚の枝が伸び、中央に白い題字を置く",
+                  "credit": "patterns-paper"
+                },
+                {
+                  "src": "images/design/pattern-band-flowerhat.svg",
+                  "size": [960, 96],
+                  "name": "花笠の彩り",
+                  "alt": "赤い花弁と青緑の波が交互に続く横長の帯",
+                  "credit": "patterns",
+                  "note": "罫線・帯"
+                },
+                {
+                  "src": "images/design/pattern-band-karate.svg",
+                  "size": [960, 96],
+                  "name": "空手の型",
+                  "alt": "突きや蹴り、構えの姿を藍色の影で並べた横長の帯",
+                  "credit": "patterns",
+                  "note": "罫線・帯"
+                }
+              ]
+            },
+            {
+              "layout": "tones",
+              "figures": [
+                {
+                  "type": "tile",
+                  "src": "images/design/pattern-hibiscus.svg",
+                  "tile": 210,
+                  "name": "原色",
+                  "alt": "赤と白のハイビスカスの文様。原色",
+                  "credit": "patterns",
+                  "note": "表紙や見出しに"
+                },
+                {
+                  "type": "tile",
+                  "src": "images/design/pattern-hibiscus-light.svg",
+                  "tile": 210,
+                  "name": "淡色",
+                  "alt": "同じハイビスカスの文様。淡色",
+                  "credit": "patterns",
+                  "note": "本文の下地に"
+                },
+                {
+                  "type": "tile",
+                  "src": "images/design/pattern-hibiscus-mono.svg",
+                  "tile": 210,
+                  "name": "単色",
+                  "alt": "同じハイビスカスの文様。単色",
+                  "credit": "patterns",
+                  "note": "白黒の印刷に"
+                }
+              ]
+            }
+          ],
+          "links": [
+            {
+              "label": "ギャラリーで探す",
+              "url": "https://yantkys.github.io/okinawa-patterns/",
+              "primary": true
+            },
+            {
+              "label": "SVGをまとめて入手する",
+              "url": "https://github.com/YanTKYS/okinawa-patterns/releases/latest"
+            },
+            {
+              "label": "GitHub",
+              "url": "https://github.com/YanTKYS/okinawa-patterns"
+            }
+          ],
+          "terms": {
+            "text": "素材と出力画像はCC0 1.0、自作のコードと文書はMIT。サイト印や名称、合成した紙面の見本は対象外です。非公式の創作で、伝統意匠の復元や公的な認定を示すものではありません。",
+            "url": "https://github.com/YanTKYS/okinawa-patterns/blob/main/LICENSE.md"
+          }
+        }
+      ]
+    }
+  ],
+  "credits": [
+    {
+      "id": "design-lab",
+      "label": "Design Labの画面",
+      "text": "MITで公開している比較サイトの実装を開き、独自デザインの画面だけを撮影。"
+    },
+    {
+      "id": "itoman-design",
+      "label": "糸満意匠室の画面",
+      "text": "MITで公開している試作の実装を撮影。許諾の対象外の図版を含まない範囲を切り抜き。"
+    },
+    {
+      "id": "design-skills",
+      "label": "Design Skillsの適用見本",
+      "text": "MITで公開している見本アプリの実装を撮影。"
+    },
+    {
+      "id": "okinawa-icons",
+      "label": "沖縄・糸満アイコン",
+      "text": "CC0 1.0の収録アイコン。全50題材の一覧は1枚に並べ直したもの。"
+    },
+    {
+      "id": "patterns",
+      "label": "沖縄文様集の文様と帯",
+      "text": "CC0 1.0の素材。"
+    },
+    {
+      "id": "patterns-paper",
+      "label": "案内とスライドの見本",
+      "text": "沖縄文様集のCC0素材を背景に、このページのために作成。催しは架空です。"
+    }
+  ],
+  "creditsUrl": "https://github.com/YanTKYS/yantkys.github.io/blob/main/docs/design-images.md"
+}

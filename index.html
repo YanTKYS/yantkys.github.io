@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
-<meta name="description" content="GitHub Pagesで公開している個人用サイトのランチャーと、GitHubリポジトリのポートフォリオ">
+<meta name="description" content="GitHub Pagesで公開している個人用サイトのランチャーと、GitHubリポジトリ・デザイン作品のポートフォリオ">
 <title>Launcher</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%230017c1'/%3E%3Cpath d='M12 9l9 7-9 7z' fill='%23fff'/%3E%3C/svg%3E">
 <script>
@@ -379,6 +379,150 @@ footer kbd { font: 12px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace
   .btn.sm { height: 44px; }
   .repo-table .text-link, .rcell .text-link { padding-block: 10px; }
 }
+/* デザイン（作品紹介）: 図版を主役にした作品集。専用の配色と組みは #panel-design に限定し、他の2タブには触れない。
+   面の色は作品から取る（糸満意匠室=深い緑、アイコン=淡い水色）。それ以外は無彩に近い地にして、色は作品に任せる */
+#main:has(> #panel-design:not([hidden])) { max-width: none; padding: 0; overflow-x: clip; }   /* 誌面を画面の端まで使う */
+.bar:has(#tab-design[aria-selected="true"]) .theme { margin-left: auto; }   /* 検索欄がないときもテーマ切替を右端に保つ */
+#panel-design {
+  --d-paper: light-dark(#ffffff, #141414);
+  --d-ink: light-dark(#17211f, #edf1ef);
+  --d-soft: light-dark(#4c5855, #b3beba);
+  --d-rule: light-dark(#c5cecb, #3d4845);
+  --d-sea: #1d4a43;
+  --d-sky: light-dark(#dfeef2, #15292f);
+  --d-gap: clamp(20px, 3vw, 40px);
+  background: var(--d-paper); color: var(--d-ink); line-height: 1.9;
+}
+.dz-in { max-width: 1200px; margin-inline: auto; padding-inline: 16px; }
+#panel-design section { margin: 0; }
+:where(#panel-design) :where(h2, h3, h4, p, figure, ul, dl, dd) { margin: 0; }   /* 詳細度を上げず、個別の余白指定を優先させる */
+#panel-design :is(h2, h3, h4) { font-weight: 800; line-height: 1.25; font-feature-settings: "palt"; text-wrap: balance; word-break: auto-phrase; }
+#panel-design p { text-wrap: pretty; }
+#panel-design figcaption { word-break: auto-phrase; }
+#panel-design .notice { margin-block: 20px; }
+.dz-img { display: block; width: 100%; height: auto; }
+
+/* 表紙と目次: 五つの作品の実物を帯にして並べ、そのまま作品への入口にする */
+.dz-cover { padding-top: clamp(28px, 5vw, 56px); }
+.dz-cover .dz-in { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 12px clamp(32px, 6vw, 96px); align-items: end; }
+.dz-name { grid-column: 1 / -1; font-size: 17px; font-weight: 700; }
+#panel-design h2 { font-size: min(6vw, 76px); line-height: 1.18; letter-spacing: -.01em; }
+#panel-design h2 span { display: block; white-space: nowrap; }
+.dz-lead { padding-bottom: .5em; font-size: 16px; }
+.dz-strips { display: flex; margin-top: clamp(28px, 4vw, 48px); padding: 0; list-style: none; }
+.dz-strips li { flex: 1 1 0; min-width: 0; transition: flex-grow .35s ease-out; }
+.dz-strips li:hover, .dz-strips li:focus-within { flex-grow: 1.3; }
+.dz-strip { position: relative; display: block; height: 100%; }
+.dz-strip:focus-visible { outline: none; box-shadow: none; }
+.dz-strip:focus-visible::after { content: ""; position: absolute; inset: 0; border: 3px solid var(--focus-ink); box-shadow: inset 0 0 0 3px var(--focus-yellow); }   /* 絵の上に枠を重ねる */
+.dz-strip-pic { display: block; height: min(25vw, 46vh, 420px); min-height: 150px; overflow: hidden; background: var(--d-sky); }
+.dz-strip-pic .dz-tile { height: 100%; }
+.dz-strip-pic .dz-img { height: 100%; object-fit: cover; object-position: 50% 0; }
+.dz-strip-pic .dz-img.contain { object-fit: contain; object-position: 50% 50%; padding: 14%; }
+.dz-strip-text { display: block; padding: 14px 12px 14px 16px; line-height: 1.5; }
+.dz-strip b { display: block; font-size: 17px; }
+.dz-strip:hover b { text-decoration: underline; text-underline-offset: 4px; }
+.dz-strip-text span { color: var(--d-soft); font-size: 14px; }
+
+/* 分野 */
+.dz-field-head { padding-block: clamp(72px, 10vw, 136px) clamp(24px, 3.5vw, 48px); }
+.dz-field-head .dz-in { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); gap: 16px 48px; align-items: baseline; }
+.dz-field-head .dz-in::before { content: ""; grid-column: 1 / -1; border-top: 3px solid var(--d-ink); }
+#panel-design h3 { font-size: clamp(24px, 2.8vw, 34px); }
+.dz-field-head p { max-width: 40em; }
+
+/* 作品 */
+.dz-work { padding-block: clamp(56px, 7vw, 104px); scroll-margin-top: var(--header-h); }
+.dz-work-head { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 20px 56px; align-items: start; }
+.dz-work-name { font-size: 19px; font-weight: 700; line-height: 1.5; }
+#panel-design h4 { font-size: clamp(28px, 4.2vw, 52px); }
+.dz-work-title { display: flex; flex-direction: column-reverse; gap: 14px; }
+.dz-body p + p { margin-top: 1em; }
+.dz-plate { margin-top: clamp(32px, 4.5vw, 60px); display: grid; gap: var(--d-gap); grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); }
+.dz-plate figcaption { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 14px; padding-top: 12px; line-height: 1.7; }
+.dz-plate figcaption b { font-size: 17px; }
+.dz-plate figcaption span { color: var(--d-soft); font-size: 15px; }
+.dz-shot { display: block; background: var(--d-rule); box-shadow: 0 0 0 1px var(--d-rule); }
+.dz-tile { display: block; background-color: var(--d-rule); }
+.dz-foot { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 20px 56px; margin-top: clamp(32px, 4vw, 52px); align-items: start; }
+.dz-links { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 28px; }
+.dz-links a { padding-block: 8px; font-weight: 700; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 5px; }
+.dz-links a:hover, .dz-terms a:hover, .dz-credits a:hover { text-decoration-thickness: 3px; }
+.dz-links a.primary { padding: 11px 24px; background: var(--d-ink); color: var(--d-paper); text-decoration: none; }
+.dz-links a.primary:hover { background: var(--d-soft); }
+.dz-terms { color: var(--d-soft); font-size: 14px; line-height: 1.8; }
+.dz-terms a, .dz-credits a { color: var(--d-ink); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+
+/* 見比べる: 同じ画面を同じ大きさ・同じ切り取りで */
+.dz-plate.compare { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+/* 二枚一組: 段をずらして置く。深い緑の面はライト・ダーク共通 */
+.dz-work[data-tone="sea"] { --d-paper: var(--d-sea); --d-ink: #ffffff; --d-soft: #cfe0db; --d-rule: #3f6c64; background: var(--d-sea); color: var(--d-ink); }
+.dz-plate.pair { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.dz-plate.pair figure:nth-child(even) { margin-top: clamp(0px, 7vw, 96px); }
+.dz-plate.pair figure:nth-child(odd):not(:only-child) { margin-bottom: clamp(0px, 7vw, 96px); }
+/* 依頼と画面: 名前を呼ぶと、その画面になる */
+.dz-plate.requests { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(36px, 5vw, 64px) var(--d-gap); align-items: end; }
+.dz-plate.requests figure { display: flex; flex-direction: column-reverse; }
+.dz-plate.requests figcaption { flex-direction: column; align-items: flex-start; padding: 0 0 14px; }
+.dz-plate.requests figcaption b { margin-left: -.12em; font-size: clamp(26px, 3.2vw, 40px); line-height: 1.4; font-weight: 800; font-feature-settings: "palt"; }
+.dz-plate.requests figure:first-child { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 3fr); gap: var(--d-gap); }
+.dz-plate.requests figure:first-child figcaption { order: -1; align-self: start; padding: 0; }
+/* 三つのスタイルと一覧 */
+.dz-work[data-tone="sky"] { background: var(--d-sky); --d-soft: light-dark(#415157, #b3c2c6); }
+.dz-plate.styles { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.dz-plate.styles .dz-img, .dz-plate.styles .dz-tint { width: min(100%, 300px); aspect-ratio: 1; }
+.dz-tint { display: block; background: currentColor; mask: var(--src) center / contain no-repeat; forced-color-adjust: none; }
+.dz-plate.wall { grid-template-columns: minmax(0, 1fr); }
+/* 文様: 画面の端から端まで敷く */
+.dz-plate.swatches { grid-template-columns: 1.5fr 1fr 1.7fr .8fr 1.3fr; gap: 0; }
+.dz-plate.swatches .dz-tile { height: clamp(300px, 38vw, 520px); }
+.dz-plate.swatches figcaption { padding: 10px 12px 0 16px; }
+.dz-plate.swatches figcaption b { font-size: 15px; }
+.dz-plate.paper { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); grid-template-rows: auto auto 1fr; align-items: start; row-gap: 24px; }
+.dz-plate.paper figure:first-child { grid-row: 1 / span 3; }
+.dz-plate.tones { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.dz-plate.tones .dz-tile { height: clamp(170px, 20vw, 260px); }
+.dz-shot.band { padding: 6px 0; background: #fff; box-shadow: none; }   /* 帯は地が透けるため、どちらのテーマでも白い紙に置く */
+.dz-credits { padding-block: 40px 64px; font-size: 14px; line-height: 1.8; }
+.dz-credits .dz-in { display: grid; gap: 16px 48px; grid-template-columns: minmax(0, 1fr) minmax(0, 3fr); }
+.dz-credits .dz-in::before { content: ""; grid-column: 1 / -1; border-top: 1px solid var(--d-rule); margin-bottom: 8px; }
+#panel-design .dz-credits h3 { font-size: 17px; line-height: 1.6; }
+.dz-credits dl { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 4px 24px; }
+.dz-credits dd, .dz-credits p { color: var(--d-soft); }
+.dz-credits p { grid-column: 2; }
+
+@media (max-width: 860px) {
+  .dz-cover .dz-in, .dz-field-head .dz-in, .dz-work-head, .dz-foot, .dz-credits .dz-in { grid-template-columns: minmax(0, 1fr); }
+  .dz-credits p { grid-column: 1; }
+  #panel-design h2 { font-size: min(8.8vw, 64px); }
+  .dz-work { scroll-margin-top: 0; }   /* この幅ではヘッダーが固定されない */
+  .dz-plate.requests figure:first-child { display: flex; gap: 0; }
+  .dz-plate.requests figure:first-child figcaption { order: 0; align-self: stretch; padding: 0 0 14px; }
+}
+@media (max-width: 640px) {
+  /* 目次は縦に積み、絵と名前を横に並べる */
+  .dz-strips { flex-direction: column; }
+  .dz-strip { display: grid; grid-template-columns: 42% minmax(0, 1fr); align-items: center; }
+  .dz-strip-pic { height: 104px; }
+  .dz-strip-pic .dz-img.contain { padding: 8px; }
+  .dz-strip-text { padding: 8px 16px; }
+  .dz-plate.compare, .dz-plate.pair, .dz-plate.requests, .dz-plate.paper { grid-template-columns: minmax(0, 1fr); }
+  .dz-plate.paper figure:first-child { grid-row: auto; }
+  .dz-plate.compare, .dz-plate.pair, .dz-plate.paper { gap: 36px; }
+  .dz-plate.pair figure:nth-child(n) { margin-block: 0; }
+  .dz-plate.styles, .dz-plate.tones { gap: 12px; }
+  .dz-plate.swatches { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 0; row-gap: 20px; }
+  .dz-plate.swatches figure:first-child { grid-column: 1 / -1; }
+  .dz-plate.swatches .dz-tile { height: 220px; }
+  .dz-credits dl { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .dz-credits dd { margin-bottom: 10px; }
+}
+@media (max-width: 400px) {
+  .tabs button { padding-inline: 6px; }   /* 3つのタブを1行に収める */
+}
+@media (prefers-reduced-motion: reduce) {
+  .dz-strips li { transition: none; }
+}
 </style>
 </head>
 <body>
@@ -388,6 +532,7 @@ footer kbd { font: 12px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace
     <div class="tabs" role="tablist" aria-label="表示の切り替え">
       <button type="button" role="tab" id="tab-sites" aria-controls="panel-sites" aria-selected="true">Webサイト</button>
       <button type="button" role="tab" id="tab-repos" aria-controls="panel-repos" aria-selected="false" tabindex="-1">リポジトリ</button>
+      <button type="button" role="tab" id="tab-design" aria-controls="panel-design" aria-selected="false" tabindex="-1">デザイン</button>
     </div>
     <div class="search" id="search-sites" role="search">
       <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
@@ -460,11 +605,18 @@ footer kbd { font: 12px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace
   </section>
   <p id="repo-loading" class="empty" role="status">読み込み中…</p>
 </div>
+
+<div class="panel" id="panel-design" role="tabpanel" aria-labelledby="tab-design" hidden>
+  <div id="design-notices" class="dz-in"></div>
+  <div id="design-body"></div>
+  <p id="design-loading" class="dz-in" role="status">読み込み中…</p>
+</div>
 </main>
 
 <footer><div class="wrap">
   <span class="kbd-hint" id="hint-sites"><kbd>/</kbd> 検索 ・ <kbd>Enter</kbd> 先頭を開く ・ <kbd>↓</kbd><kbd>↑</kbd><kbd>←</kbd><kbd>→</kbd> カード移動 ・ <kbd>Esc</kbd> 検索を解除 ・ タブ上で <kbd>←</kbd><kbd>→</kbd> 切替</span>
   <span class="kbd-hint" id="hint-repos" hidden><kbd>/</kbd> 検索 ・ <kbd>Enter</kbd> 先頭をGitHubで開く ・ <kbd>↓</kbd><kbd>↑</kbd><kbd>←</kbd><kbd>→</kbd> カード移動 ・ <kbd>Esc</kbd> 検索を解除 ・ タブ上で <kbd>←</kbd><kbd>→</kbd> 切替</span>
+  <span class="kbd-hint" id="hint-design" hidden>タブ上で <kbd>←</kbd><kbd>→</kbd> 切替</span>
 </div></footer>
 
 <script>
@@ -496,6 +648,7 @@ const GLYPH_STAR = '<path d="m12 3.5 2.6 5.4 5.9.8-4.3 4.1 1 5.9-5.2-2.8-5.2 2.8
 const GLYPH_GITHUB = '<path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/>';
 const REPO_DATA_URL = 'repositories.json';
 const FEATURED_URL = 'featured.json';
+const DESIGNS_URL = 'designs.json';
 
 const $ = (id) => document.getElementById(id);
 const els = {
@@ -507,7 +660,8 @@ const els = {
   featSection: $('feat-section'), featGrid: $('feat-grid'), featCount: $('feat-count'),
   repoSection: $('repo-section'), repoGrid: $('repo-grid'), repoEmpty: $('repo-empty'),
   repoCount: $('repo-count'), repoStamp: $('repo-stamp'), sortChips: $('sort-chips'),
-  density: $('density'), densityNote: $('density-note'), repoSelect: $('repo-select')
+  density: $('density'), densityNote: $('density-note'), repoSelect: $('repo-select'),
+  designNotices: $('design-notices'), designBody: $('design-body'), designLoading: $('design-loading')
 };
 
 const state = { sites: [], categories: [], favs: new Set(), terms: [], category: null, chipEls: new Map() };
@@ -843,7 +997,7 @@ function neighbour(from, key) {
   return best;
 }
 
-const activeInput = () => (activeTab === 'repos' ? els.rq : els.q);
+const activeInput = () => ({ sites: els.q, repos: els.rq })[activeTab] || null;   // デザインには検索がない
 
 function clearActiveQuery() {
   if (activeTab === 'repos') clearRepoQuery(); else clearQuery();
@@ -878,29 +1032,34 @@ function initKeys() {
   document.addEventListener('keydown', (e) => {
     const t = e.target;
     const typing = t instanceof HTMLElement && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName));
+    const input = activeInput();
+    if (!input) return;   // 検索のないタブでは、検索・カード移動のキーを奪わない
     if (e.key === '/' && !typing && !e.ctrlKey && !e.metaKey && !e.altKey) {
       e.preventDefault();
-      const input = activeInput();
       input.focus(); input.select();
       return;
     }
-    if (e.key === 'Escape' && !typing && activeInput().value) { clearActiveQuery(); return; }
+    if (e.key === 'Escape' && !typing && input.value) { clearActiveQuery(); return; }
     if (t instanceof HTMLElement && t.classList.contains('card-link') && e.key.startsWith('Arrow') && !e.altKey && !e.ctrlKey && !e.metaKey) {
       const next = neighbour(t, e.key);
       if (next) { e.preventDefault(); next.focus(); }
-      else if (e.key === 'ArrowUp') { e.preventDefault(); activeInput().focus(); }
+      else if (e.key === 'ArrowUp') { e.preventDefault(); input.focus(); }
     }
   });
 }
 
 /* ---------- タブ ---------- */
 
-const TABS = ['sites', 'repos'];
+const TABS = ['sites', 'repos', 'design'];
 const tabEls = Object.fromEntries(TABS.map((k) => [k, {
   tab: $('tab-' + k), panel: $('panel-' + k), search: $('search-' + k), hint: $('hint-' + k)
 }]));
 const scrollPos = {};
 let activeTab = 'sites';
+
+/* URL のハッシュ → タブ。#design/<作品のid> は、デザインタブの中の作品を直接指す */
+const DESIGN_WORK = '#design/';
+const tabOfHash = (hash) => (hash === '#repos' ? 'repos' : hash === '#design' || hash.startsWith(DESIGN_WORK) ? 'design' : 'sites');
 
 function selectTab(name, { focus = false } = {}) {
   if (!TABS.includes(name)) return;
@@ -912,14 +1071,17 @@ function selectTab(name, { focus = false } = {}) {
     t.tab.setAttribute('aria-selected', String(on));
     t.tab.tabIndex = on ? 0 : -1;
     t.panel.hidden = !on;
-    t.search.hidden = !on;
+    if (t.search) t.search.hidden = !on;
     t.hint.hidden = !on;
   }
   if (focus) tabEls[name].tab.focus();
   if (name === 'repos') loadRepos();
-  const hash = name === 'repos' ? '#repos' : '';
-  if (location.hash !== hash) history.replaceState(null, '', location.pathname + location.search + hash);
+  if (name === 'design') loadDesigns();
+  const hash = name === 'sites' ? '' : '#' + name;
+  const inPlace = name === 'design' && location.hash.startsWith(DESIGN_WORK);   // 作品への直接リンクは書き換えない
+  if (location.hash !== hash && !inPlace) history.replaceState(null, '', location.pathname + location.search + hash);
   if (changed) window.scrollTo(0, scrollPos[name] || 0);
+  if (changed && inPlace) showLinkedWork();
 }
 
 function initTabs() {
@@ -935,8 +1097,8 @@ function initTabs() {
       if (to) { e.preventDefault(); selectTab(to, { focus: true }); }
     });
   }
-  window.addEventListener('hashchange', () => selectTab(location.hash === '#repos' ? 'repos' : 'sites'));
-  if (location.hash === '#repos') selectTab('repos');   // 通常の初期表示は「Webサイト」
+  window.addEventListener('hashchange', () => selectTab(tabOfHash(location.hash)));
+  if (tabOfHash(location.hash) !== 'sites') selectTab(tabOfHash(location.hash));   // 通常の初期表示は「Webサイト」
 }
 
 /* ---------- リポジトリ ---------- */
@@ -1306,6 +1468,112 @@ async function loadRepos() {
   rstate.status = 'ready';
   renderRepos();
   if (els.rq.value) onRepoQuery();   // ブラウザが復元した入力値を反映
+}
+
+/* ---------- デザイン ---------- */
+
+/* 作品紹介は designs.json だけで組み立てる（repositories.json・sites.json の状態に左右されない） */
+let designStatus = 'idle';
+
+const localImage = (v) => (typeof v === 'string' && /^images\/[\w./-]+$/.test(v) && !v.includes('..') ? v : null);
+const extLink = (link, cls) => {
+  const href = link && safeUrl(link.url);
+  return href ? h('a', { href, class: cls, target: '_blank', rel: 'noopener noreferrer' }, link.label) : null;
+};
+
+/* 図版。type: tile=文様を敷き詰める / tint=文字色で塗る単色アイコン / 省略=画像（narrow があれば狭い画面で差し替え） */
+function designImage(f, { alt = f.alt || '', cls = 'dz-img', lazy = true } = {}) {
+  const src = localImage(f.src);
+  if (!src) return null;
+  if (f.type === 'tile' || f.type === 'tint') {
+    const el = h('span', { class: `dz-${f.type}`, ...(alt ? { role: 'img', 'aria-label': alt } : { 'aria-hidden': 'true' }) });
+    if (f.type === 'tile') el.style.background = `url("${src}") 50% 50% / ${Number(f.tile) || 200}px`;
+    else el.style.setProperty('--src', `url("${src}")`);
+    return el;
+  }
+  const [width, height] = f.size || [];
+  const img = h('img', { class: cls, alt, width, height, loading: lazy ? 'lazy' : null, decoding: 'async' });
+  img.setAttribute('src', src);
+  const narrow = localImage(f.narrow);
+  if (!narrow) return img;
+  const [nw, nh] = f.narrowSize || [];
+  return h('picture', {}, h('source', { media: '(max-width: 640px)', srcset: narrow, width: nw, height: nh }), img);
+}
+
+function designFigure(f) {
+  const pic = designImage(f);
+  if (!pic) return null;
+  const plain = f.type || /\/icon-/.test(f.src);   // 文様・アイコンには画面写真の枠を付けない
+  return h('figure', {}, plain ? pic : h('div', { class: /-band-/.test(f.src) ? 'dz-shot band' : 'dz-shot' }, pic),
+    f.name ? h('figcaption', {}, h('b', {}, f.name), f.note ? h('span', {}, f.note) : null) : null);
+}
+
+function designWork(w) {
+  const id = `dz-${w.id}`;
+  const plates = (w.plates || []).map((p) => {
+    const plate = h('div', { class: `dz-plate ${p.layout || ''}` }, (p.figures || []).map(designFigure));
+    return p.layout === 'swatches' ? plate : h('div', { class: 'dz-in' }, plate);
+  });
+  return h('article', { class: 'dz-work', id: DESIGN_WORK.slice(1) + w.id, 'aria-labelledby': id, 'data-tone': w.tone },
+    h('div', { class: 'dz-in dz-work-head' },
+      h('div', { class: 'dz-work-title' }, h('h4', { id }, h('span', { class: 'visually-hidden' }, `${w.name}　`), w.tagline), h('p', { class: 'dz-work-name', 'aria-hidden': 'true' }, w.name)),
+      h('div', { class: 'dz-body' }, (w.body || []).map((t) => h('p', {}, t)))),
+    plates,
+    h('div', { class: 'dz-in dz-foot' },
+      h('div', { class: 'dz-links' }, (w.links || []).map((l) => {
+        const a = extLink(l, l.primary ? 'primary' : null);
+        if (a && l.label === 'GitHub') a.setAttribute('aria-label', `${w.name}のGitHubリポジトリを開く`);
+        return a;
+      })),
+      w.terms ? h('p', { class: 'dz-terms' }, w.terms.text, ' ', extLink({ url: w.terms.url, label: `${w.name}の利用条件` })) : null));
+}
+
+function renderDesigns(d) {
+  const works = d.fields.flatMap((f) => f.works);
+  const cover = h('section', { class: 'dz-cover', 'aria-labelledby': 'dz-title' },
+    h('div', { class: 'dz-in' },
+      h('p', { class: 'dz-name' }, d.name),
+      h('h2', { id: 'dz-title' }, d.headline.map((t) => h('span', {}, t))),
+      h('p', { class: 'dz-lead' }, d.lead)),
+    h('ul', { class: 'dz-strips', 'aria-label': '紹介する作品' }, works.map((w) => h('li', {},
+      h('a', { class: 'dz-strip', href: DESIGN_WORK + w.id },
+        h('span', { class: 'dz-strip-pic' }, designImage(w.cover, { alt: '', lazy: false, cls: 'dz-img' + (w.cover.fit === 'contain' ? ' contain' : '') })),
+        h('span', { class: 'dz-strip-text' }, h('b', {}, w.name), h('span', {}, w.kind)))))));
+  const fields = d.fields.map((f) => h('section', { 'aria-labelledby': `dz-field-${f.id}` },
+    h('div', { class: 'dz-field-head' }, h('div', { class: 'dz-in' }, h('h3', { id: `dz-field-${f.id}` }, f.name), h('p', {}, f.text))),
+    f.works.map(designWork)));
+  const credits = h('section', { class: 'dz-credits', 'aria-labelledby': 'dz-credits' }, h('div', { class: 'dz-in' },
+    h('h3', { id: 'dz-credits' }, '図版について'),
+    h('dl', {}, (d.credits || []).flatMap((c) => [h('dt', {}, c.label), h('dd', {}, c.text)])),
+    h('p', {}, extLink({ url: d.creditsUrl, label: '図版ごとの出典・権利と更新方法' }))));
+  els.designBody.replaceChildren(cover, ...fields, credits);
+}
+
+/* #design/<id> で開いたときに、その作品の先頭へ移動する */
+function showLinkedWork() {
+  const el = location.hash.startsWith(DESIGN_WORK) && document.getElementById(location.hash.slice(1));
+  if (el) el.scrollIntoView();
+}
+
+async function loadDesigns() {
+  if (designStatus !== 'idle') return;
+  designStatus = 'loading';
+  els.designNotices.replaceChildren();
+  els.designLoading.hidden = false;
+  try {
+    const d = await fetchJson(DESIGNS_URL);
+    try { renderDesigns(d); }
+    catch (e) { throw Object.assign(new Error('designs.json の内容が正しくありません'), { detail: String(e.message), hint: '仕様は README.md を参照してください。' }); }
+    designStatus = 'ready';
+    if (activeTab === 'design') showLinkedWork();
+  } catch (e) {
+    designStatus = 'idle';
+    const retry = h('button', { type: 'button', class: 'btn' }, '再読み込み');
+    retry.addEventListener('click', loadDesigns);
+    els.designNotices.replaceChildren(h('div', { class: 'notice error', role: 'alert' },
+      h('h2', {}, e.message), e.detail ? h('p', {}, h('code', {}, e.detail)) : null, e.hint ? h('p', {}, e.hint) : null, retry));
+  }
+  els.designLoading.hidden = true;
 }
 
 initTheme();
