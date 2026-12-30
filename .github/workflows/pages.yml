@@ -30,7 +30,8 @@ jobs:
       - name: Assemble site
         run: |
           mkdir _site
-          cp index.html sites.json featured.json _site/
+          cp index.html sites.json featured.json designs.json _site/
+          cp -R images _site/
 
       # 公開リポジトリ一覧を取得して repositories.json を生成する。
       # 取得に失敗するとジョブが失敗し、公開中のサイトはそのまま維持される。

@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="80" height="80" viewBox="0 0 80 80">
+<title>花ブロックの風</title>
+<rect x="0" y="0" width="80" height="80" fill="#d95b3e"/>
+<g transform="translate(40 40)">
+<g transform="rotate(0)">
+<path d="M4 4 Q34 0 34 34 Q0 34 4 4" fill="#fff7e4" stroke="none" stroke-width="1"/>
+<path d="M12 12 Q29 11 29 29 Q11 29 12 12" fill="#d95b3e" stroke="none" stroke-width="1"/>
+</g>
+<g transform="rotate(90)">
+<path d="M4 4 Q34 0 34 34 Q0 34 4 4" fill="#fff7e4" stroke="none" stroke-width="1"/>
+<path d="M12 12 Q29 11 29 29 Q11 29 12 12" fill="#d95b3e" stroke="none" stroke-width="1"/>
+</g>
+<g transform="rotate(180)">
+<path d="M4 4 Q34 0 34 34 Q0 34 4 4" fill="#fff7e4" stroke="none" stroke-width="1"/>
+<path d="M12 12 Q29 11 29 29 Q11 29 12 12" fill="#d95b3e" stroke="none" stroke-width="1"/>
+</g>
+<g transform="rotate(270)">
+<path d="M4 4 Q34 0 34 34 Q0 34 4 4" fill="#fff7e4" stroke="none" stroke-width="1"/>
+<path d="M12 12 Q29 11 29 29 Q11 29 12 12" fill="#d95b3e" stroke="none" stroke-width="1"/>
+</g>
+<circle cx="0" cy="0" r="3" fill="#f7b643"/>
+</g>
+<circle cx="0" cy="0" r="5" fill="#fff7e4"/>
+<circle cx="0" cy="80" r="5" fill="#fff7e4"/>
+<circle cx="80" cy="0" r="5" fill="#fff7e4"/>
+<circle cx="80" cy="80" r="5" fill="#fff7e4"/>
+</svg>
